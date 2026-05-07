@@ -14,20 +14,26 @@
     
     <style>
         :root {
-            --primary: #003f7d;
-            --secondary: #ff4d00;
-            --accent: #008807;
-            --dark: #001838;
-            --light: #f8f9fa;
-            --dark-gray: #3c3c3c;
-            --light-gray: #e0e0e0;
+            --metallic-gold: #C8AA2B;
+            --jet-black: #172629;
+            --white: #FEFEFE;
+            --light-blue: #A2C6CE;
+            --pacific-blue: #40B6CE;
+            --primary: var(--pacific-blue);
+            --secondary: var(--metallic-gold);
+            --accent: var(--light-blue);
+            --dark: var(--jet-black);
+            --light: #f6fbfc;
+            --dark-gray: #243538;
+            --light-gray: #e8f3f5;
         }
         
         body {
             font-family: 'Poppins', sans-serif;
-            color: #333;
+            color: var(--jet-black);
             overflow-x: hidden;
-            padding-top: 70px;
+            padding-top: 62px;
+            background: var(--white);
         }
         
         h1, h2, h3, h4, h5, .display-1, .display-2, .display-3 {
@@ -37,39 +43,71 @@
         
         /* Navigation */
         .navbar {
-            background: rgba(27, 11, 11, 0.95);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            padding: 15px 0;
+            background: rgba(23, 38, 41, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(162, 198, 206, 0.16);
+            box-shadow: 0 10px 30px rgba(23, 38, 41, 0.12);
+            padding: 8px 0;
         }
         
         .btn {
-            background: rgba(255, 132, 0, 0.95);
+            background: var(--metallic-gold);
+            border-color: var(--metallic-gold);
+            color: var(--jet-black);
+            font-weight: 700;
+            border-radius: 999px;
+            box-shadow: 0 10px 24px rgba(200, 170, 43, 0.22);
         }
 
         .btn:hover {
-            background: rgba(255, 188, 2, 0.95);
+            background: var(--pacific-blue);
+            border-color: var(--pacific-blue);
+            color: var(--white);
+            transform: translateY(-2px);
         }
         
         .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
             font-weight: 800;
-            color: var(--light-gray);
+            font-size: 1rem;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+
+        .navbar-brand img {
+            height: 32px !important;
+            transition: transform 0.3s ease;
         }
 
         .navbar-brand:hover {
-            color: orange;
+            color: var(--light-blue);
+        }
+
+        .navbar-brand:hover img {
+            transform: scale(1.04);
         }
         
         .navbar-nav .nav-link {
-            font-weight: 500;
-            padding: 8px 15px;
-            border-radius: 4px;
-            margin: 0 5px;
+            font-size: 0.93rem;
+            font-weight: 600;
+            padding: 7px 10px;
+            border-radius: 999px;
+            margin: 0 2px;
             transition: all 0.3s;
-            color: var(--light-gray);
+            color: rgba(254, 254, 254, 0.86);
         }
         
         .navbar-nav .nav-link:hover {
-            color: orange;
+            background: rgba(162, 198, 206, 0.1);
+            color: var(--metallic-gold);
+        }
+
+        .navbar .btn {
+            padding: 7px 16px;
+            font-size: 0.9rem;
+            box-shadow: none;
         }
 
         /* White navbar toggler for mobile */
@@ -83,7 +121,7 @@
 
         /* Home Carousel */
         #home-carousel {
-            margin-top: -70px;
+            margin-top: -62px;
             height: 100vh;
         }
         
@@ -99,24 +137,36 @@
         }
         
         #home-carousel .carousel-caption {
-            bottom: 15%;
+            bottom: 10%;
             text-align: left;
-            padding: 2rem;
-            background: rgba(1, 20, 46, 0.8);
-            border-radius: 10px;
+            padding: clamp(1.5rem, 4vw, 3.25rem);
+            background: linear-gradient(135deg, rgba(23, 38, 41, 0.9), rgba(23, 38, 41, 0.72));
+            border: 1px solid rgba(162, 198, 206, 0.28);
+            border-left: 6px solid var(--metallic-gold);
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.28);
+            max-width: 760px;
+        }
+
+        #home-carousel .carousel-caption h1 {
+            letter-spacing: -0.03em;
+        }
+
+        #home-carousel .carousel-caption .lead {
+            color: rgba(254, 254, 254, 0.9);
         }
         
         /* About Section */
         #about {
-            background-color: var(--dark-gray);
-            color: white;
+            background-color: var(--jet-black);
+            color: var(--white);
         }
         
         .section-title {
             position: relative;
             margin-bottom: 50px;
             font-weight: 700;
-            color: var(--secondary);
+            color: var(--metallic-gold);
         }
         
         .section-title:after {
@@ -127,12 +177,134 @@
             bottom: -15px;
             width: 80px;
             height: 4px;
-            background: var(--secondary);
+            background: var(--metallic-gold);
         }
 
         .hover-text-primary:hover {
-            color: #0d6efd !important;
+            color: var(--metallic-gold) !important;
             transition: color 0.3s ease;
+        }
+
+        .eyebrow {
+            color: var(--pacific-blue);
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .impact-strip {
+            background: var(--white);
+            margin-top: -46px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .impact-card {
+            background: var(--white);
+            border: 1px solid rgba(162, 198, 206, 0.45);
+            border-radius: 22px;
+            box-shadow: 0 18px 45px rgba(23, 38, 41, 0.1);
+            padding: 28px 18px;
+            height: 100%;
+        }
+
+        .impact-card strong {
+            color: var(--jet-black);
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            line-height: 1;
+        }
+
+        .mission-quote {
+            background: linear-gradient(135deg, var(--jet-black), #243f45);
+            color: var(--white);
+            border-radius: 28px;
+            padding: clamp(2rem, 5vw, 4rem);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-quote:before {
+            content: '';
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            right: -60px;
+            top: -70px;
+            border-radius: 50%;
+            background: rgba(64, 182, 206, 0.22);
+        }
+
+        .soft-section {
+            background: linear-gradient(180deg, #f6fbfc 0%, #ffffff 100%);
+        }
+
+        .story-panel {
+            background: var(--white);
+            border: 1px solid rgba(162, 198, 206, 0.32);
+            border-radius: 26px;
+            box-shadow: 0 18px 50px rgba(23, 38, 41, 0.08);
+            height: 100%;
+            padding: 28px;
+        }
+
+        .story-step {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(162, 198, 206, 0.26);
+        }
+
+        .story-step:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            align-items: center;
+            background: var(--metallic-gold);
+            border-radius: 50%;
+            color: var(--jet-black);
+            display: inline-flex;
+            flex: 0 0 42px;
+            font-weight: 800;
+            height: 42px;
+            justify-content: center;
+            width: 42px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            border: 1px solid rgba(162, 198, 206, 0.32);
+            border-radius: 24px;
+            box-shadow: 0 18px 45px rgba(23, 38, 41, 0.08);
+            height: 100%;
+            padding: 30px;
+            position: relative;
+        }
+
+        .testimonial-card:before {
+            color: var(--metallic-gold);
+            content: '"';
+            font-family: Georgia, serif;
+            font-size: 4rem;
+            left: 24px;
+            line-height: 1;
+            opacity: 0.25;
+            position: absolute;
+            top: 18px;
+        }
+
+        .mission-quote .story-step {
+            border-bottom-color: rgba(254, 254, 254, 0.16);
+        }
+
+        .mission-quote .step-number {
+            flex-basis: 36px;
+            height: 36px;
+            width: 36px;
         }
         
         /* Responsive adjustments */
@@ -161,7 +333,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
         <a class="navbar-brand" href="#home-carousel">
-            <img src="logo.png" alt="Vijana Revival Catalysts Logo" class="d-inline-block align-top me-2" style="height: 40px;">
+            <img src="./images/logo.png" alt="Vijana Revival Catalysts Logo" class="d-inline-block align-top">
             Vijana Revival Catalysts
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -169,38 +341,16 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="#home-carousel">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="programsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Programs</a>
-                    <ul class="dropdown-menu" aria-labelledby="programsDropdown">
-                        <li><a class="dropdown-item" href="#uganda-programs">Uganda Programs</a></li>
-                        <li><a class="dropdown-item" href="#usa-programs">USA Programs</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item"><a class="nav-link" href="our-team.html">Team</a></li>
-                <li class="nav-item"><a class="nav-link" href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true">Donate</a></li>
-                <li class="nav-item"><a class="nav-link" href="https://forms.gle/YAMsvbDDyff3F6Au9">Partners</a></li>
-                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="#story">Our Story</a></li>
+                <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+                <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
+                <li class="nav-item"><a class="nav-link" href="#team">Team</a></li>
+                <li class="nav-item"><a class="nav-link" href="#get-involved">Get Involved</a></li>
             </ul>
-            <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true"><button class="btn btn-primary ms-3" >Donate Now</button></a>
+            <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true"><button class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Support VRC</button></a>
         </div>
     </div>
 </nav>
-
-<style>
-    /* Optional: Add some styling for the logo */
-    .navbar-brand {
-        display: flex;
-        align-items: center;
-    }
-    .navbar-brand img {
-        transition: transform 0.3s ease;
-    }
-    .navbar-brand:hover img {
-        transform: scale(1.05);
-    }
-</style>
 
     <!-- Home Carousel -->
     <div id="home-carousel" class="carousel slide" data-bs-ride="carousel">
@@ -210,11 +360,12 @@
                      class="d-block w-100" 
                      alt="Youth group prayer">
                 <div class="carousel-caption">
-                    <h1 class="display-4">Empowering Youth. Transforming Communities.</h1>
-                    <p class="lead">Vijana Revival Catalysts (VRC) is a dynamic, youth-led, faith-based nonprofit organization transforming lives in Uganda and the United States.</p>
+                    <p class="eyebrow mb-2">Uganda & United States</p>
+                    <h1 class="display-4">A Place Where Young People Belong, Heal, and Lead</h1>
+                    <p class="lead">VRC walks with youth from hardship to healing, from purpose discovery to leadership, and from opportunity to community transformation.</p>
                     <div class="d-flex flex-wrap gap-3">
-                        <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="btn btn-primary btn-lg">Support Our Mission</a>
-                        <a href="#programs" class="btn btn-outline-light btn-lg">Explore Programs</a>
+                        <a href="#story" class="btn btn-primary btn-lg">Start the Story</a>
+                        <a href="#get-involved" class="btn btn-outline-light btn-lg">Join the Community</a>
                     </div>
                 </div>
             </div>
@@ -224,8 +375,9 @@
                      class="d-block w-100" 
                      alt="Group prayer">
                 <div class="carousel-caption">
-                    <h1 class="display-4">Vocational Training for Refugee Girls</h1>
-                    <p class="lead">Our Msika Kipaji Hub equips young women with skills for self-reliance.</p>
+                    <p class="eyebrow mb-2">Healing to Opportunity</p>
+                    <h1 class="display-4">A Place Where Young People Belong</h1>
+                    <p class="lead">Through mentorship, leadership training, entrepreneurship, and spiritual growth, youth discover purpose and pathways forward.</p>
                     <a href="#uganda-programs" class="btn btn-primary btn-lg">Learn More</a>
                 </div>
             </div>
@@ -235,9 +387,10 @@
                      class="d-block w-100" 
                      alt="Community prayer">
                 <div class="carousel-caption">
-                    <h1 class="display-4">Developing Young Leaders</h1>
-                    <p class="lead">Our programs combine faith, leadership, and practical skills for holistic development.</p>
-                    <a href="#team" class="btn btn-primary btn-lg">Meet Our Team</a>
+                    <p class="eyebrow mb-2">Youth-Led. Faith-Centered.</p>
+                    <h1 class="display-4">The Revival Effect Starts With One Life</h1>
+                    <p class="lead">Young people become mentors, leaders, builders, and catalysts for change across their schools, families, and communities.</p>
+                    <a href="our-team.html" class="btn btn-primary btn-lg">Meet Our Team</a>
                 </div>
             </div>
         </div>
@@ -252,13 +405,40 @@
         </button>
     </div>
 
-    <!-- Bootstrap JS Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-   
+    <!-- Impact Snapshot -->
+    <section class="impact-strip pb-5" aria-label="VRC impact snapshot">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-6 col-lg-3">
+                    <div class="impact-card">
+                        <strong>2,000+</strong>
+                        <span>Youth reached annually</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="impact-card">
+                        <strong>300+</strong>
+                        <span>Youth engaged daily</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="impact-card">
+                        <strong>85%</strong>
+                        <span>Girls move into income pathways</span>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="impact-card">
+                        <strong>5,000</strong>
+                        <span>Students reached through schools</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Founding Story Section -->
-    <section id="story" class="py-5">
+    <section id="story" class="py-5 soft-section">
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4 mb-lg-0">
@@ -270,21 +450,22 @@
                 
                 <div class="col-lg-6">
                     <div class="px-4">
-                        <h2 class="section-title text-start mb-4">Our Founding Story</h2>
+                        <p class="eyebrow mb-2">Why VRC Matters</p>
+                        <h2 class="section-title text-start mb-4">It Started With Youth Who Needed a Place to Belong</h2>
                         
                         <p class="mb-4" style="font-size: 1.1rem;">
                             <strong>2020: Humble Beginnings</strong><br>
-                            VRC was born during the COVID-19 pandemic as a small gathering of five young people seeking support at Jerry Lukeka's home. What began as a simple meeting of hearts quickly grew into a movement of hope and empowerment.
+                            VRC began as a small gathering of young people seeking support, mentorship, and hope during a season of uncertainty. What started as a simple meeting of hearts grew into a youth-led movement rooted in faith, resilience, and service.
                         </p>
                         
                         <p class="mb-4" style="font-size: 1.1rem;">
-                            <strong>Jerry's Journey</strong><br>
-                            Founder Jerry Lukeka fled the Democratic Republic of Congo as a teenager and began teaching English to fellow refugee youth. His personal experiences of displacement and resilience shaped his deep passion to empower other young people facing adversity.
+                            <strong>A Response to Real Barriers</strong><br>
+                            Many young people across Uganda and the United States face interrupted education, economic hardship, displacement, violence, and limited access to trusted mentors. Too often, potential is lost not because of lack of talent, but lack of opportunity.
                         </p>
                         
                         <p style="font-size: 1.1rem;">
-                            <strong>Growth & Impact</strong><br>
-                            Today, VRC impacts over 2,000 youth annually across Uganda, helping them discover their purpose, cultivate leadership, and transform their communities. From that small living room gathering has emerged a powerful force for positive change.
+                            <strong>The Revival Effect</strong><br>
+                            Today, VRC creates environments where youth are seen, supported, equipped, and sent. Young people discover purpose, build skills, mentor peers, and become catalysts for transformation in their own communities.
                         </p>
                     </div>
                 </div>
@@ -292,46 +473,13 @@
         </div>
     </section>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Zeffy Script -->
-    <script src="https://zeffy-scripts.s3.ca-central-1.amazonaws.com/embed-form-script.min.js"></script>
-    <script>
-        // Initialize Zeffy donation forms
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize all Zeffy forms
-            const donateButtons = document.querySelectorAll('[data-zeffy-form]');
-            donateButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const formUrl = this.getAttribute('data-zeffy-form');
-                    Zeffy.openForm({ formUrl });
-                });
-            });
-            
-            // Smooth scrolling for anchor links
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const target = document.querySelector(this.getAttribute('href'));
-                    if (target) {
-                        window.scrollTo({
-                            top: target.offsetTop - 70,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-        });
-    </script>
-</body>
-</html>
-
   <!-- About Section with Dark Gray Background -->
 <section id="about" class="py-5" style="background-color: #2a2a2a;">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="section-title" style="color: #ffa500;">About Us</h2>
-            <p class="lead" style="color: white;">Who We Are and What We Stand For</p>
+            <p class="eyebrow mb-2">Who We Are</p>
+            <h2 class="section-title" style="color: #ffa500;">Faith-Centered Youth Development</h2>
+            <p class="lead" style="color: white;">A global ecosystem helping young people move from healing to leadership to opportunity.</p>
         </div>
         
         <!-- Mission & Vision Cards -->
@@ -345,7 +493,7 @@
                          style="height: 200px; object-fit: cover;">
                     <div class="card-body p-4">
                         <h3 class="mb-3" style="color: #ffa500;">Our Mission</h3>
-                        <p class="mb-0" style="color: white;">To empower the next generation of transformational leaders in their communities by developing meaningful relationships, discovering purpose, and serving others through Christ.</p>
+                        <p class="mb-0" style="color: white;">To develop purpose-driven young leaders through mentorship, leadership training, and community-based experiences rooted in faith, resilience, service, and a commitment to Christ.</p>
                     </div>
                 </div>
             </div>
@@ -359,7 +507,7 @@
                          style="height: 200px; object-fit: cover;">
                     <div class="card-body p-4">
                         <h3 class="mb-3" style="color: #ffa500;">Our Vision</h3>
-                        <p class="mb-0" style="color: white;">A world where every young person, regardless of background, has the opportunity to lead a purposeful life, guided by integrity, compassion, and community impact.</p>
+                        <p class="mb-0" style="color: white;">A world where every young person, especially those affected by displacement and hardship, has access to a supportive ecosystem that unlocks their full potential.</p>
                     </div>
                 </div>
             </div>
@@ -367,7 +515,7 @@
         
         <!-- Values Cards -->
         <div class="mb-5">
-            <h3 class="section-title text-center mb-4" style="color: #ffa500;">Our Core Values</h3><br>
+            <h3 class="section-title text-center mb-4" style="color: #ffa500;">Our Approach</h3><br>
             <div class="row g-4">
                 <!-- Value 1 -->
                 <div class="col-md-6 col-lg-4">
@@ -377,8 +525,8 @@
                              alt="Purpose" 
                              style="height: 150px; object-fit: cover;">
                         <div class="card-body">
-                            <h5 style="color: #ffa500;">Purpose-Driven Living</h5>
-                            <p class="mb-0" style="color: white;">We lead with integrity, character, and a strong sense of purpose, committed to making a positive impact.</p>
+                            <h5 style="color: #ffa500;">Trauma-Informed</h5>
+                            <p class="mb-0" style="color: white;">We design programs that recognize the realities youth face and respond with safety, dignity, and care.</p>
                         </div>
                     </div>
                 </div>
@@ -391,8 +539,8 @@
                              alt="Empowerment" 
                              style="height: 150px; object-fit: cover;">
                         <div class="card-body">
-                            <h5 style="color: #ffa500;">Youth Empowerment</h5>
-                            <p class="mb-0" style="color: white;">We equip young people with tools, mentorship, and values to grow as confident leaders and changemakers.</p>
+                            <h5 style="color: #ffa500;">Youth-Led</h5>
+                            <p class="mb-0" style="color: white;">Our programs are built by young people, for young people, with youth actively leading change.</p>
                         </div>
                     </div>
                 </div>
@@ -405,8 +553,8 @@
                              alt="Community" 
                              style="height: 150px; object-fit: cover;">
                         <div class="card-body">
-                            <h5 style="color: #ffa500;">Community & Connection</h5>
-                            <p class="mb-0" style="color: white;">We believe in authentic relationships that foster belonging and bridge cultural divides.</p>
+                            <h5 style="color: #ffa500;">Faith-Centered</h5>
+                            <p class="mb-0" style="color: white;">We nurture purpose, character, and resilience through spiritual growth and commitment to Christ.</p>
                         </div>
                     </div>
                 </div>
@@ -420,8 +568,8 @@
                              alt="Resilience" 
                              style="height: 150px; object-fit: cover;">
                         <div class="card-body">
-                            <h5 style="color: #ffa500;">Resilience & Growth</h5>
-                            <p class="mb-0" style="color: white;">We help youth develop inner strength to overcome life's challenges through personal, emotional, and spiritual growth.</p>
+                            <h5 style="color: #ffa500;">Globally Connected</h5>
+                            <p class="mb-0" style="color: white;">We bridge Uganda and the United States while empowering local leaders to shape local solutions.</p>
                         </div>
                     </div>
                 </div>
@@ -435,8 +583,8 @@
                              alt="Faith" 
                              style="height: 150px; object-fit: cover;">
                         <div class="card-body">
-                            <h5 style="color: #ffa500;">Faith & Worship</h5>
-                            <p class="mb-0" style="color: white;">We inspire hope and perseverance through Christ-centered worship and spiritual development.</p>
+                            <h5 style="color: #ffa500;">Community-Based</h5>
+                            <p class="mb-0" style="color: white;">We build strong relationships through schools, churches, families, and community-rooted service.</p>
                         </div>
                     </div>
                 </div>
@@ -446,21 +594,66 @@
         <!-- Founding Story Card with Light Gray Background -->
 
 </section>
+
+<section class="py-5" id="pathway">
+    <div class="container">
+        <div class="mission-quote">
+            <div class="row align-items-center g-4 position-relative">
+                <div class="col-lg-8">
+                    <p class="eyebrow mb-3">Our Theory of Change</p>
+                    <h2 class="display-6 mb-3">When young people are nurtured in safe, faith-centered environments, transformation multiplies.</h2>
+                    <p class="lead mb-0">With mentorship, skills, and leadership opportunities, youth develop purpose, confidence, and the capacity to lead others. The result is not one changed life, but transformed communities.</p>
+                </div>
+                <div class="col-lg-4">
+                    <div class="p-4 rounded-4" style="background: rgba(254,254,254,0.1); border: 1px solid rgba(254,254,254,0.18);">
+                        <h3 class="h5 mb-3" style="color: var(--metallic-gold);">The VRC Pathway</h3>
+                        <div class="story-step">
+                            <span class="step-number">1</span>
+                            <div>
+                                <p class="fw-bold mb-1">Healing & Belonging</p>
+                                <p class="small mb-0">Safe spaces, mentorship, and emotional support.</p>
+                            </div>
+                        </div>
+                        <div class="story-step">
+                            <span class="step-number">2</span>
+                            <div>
+                                <p class="fw-bold mb-1">Purpose Discovery</p>
+                                <p class="small mb-0">Identity, faith, life planning, and personal growth.</p>
+                            </div>
+                        </div>
+                        <div class="story-step">
+                            <span class="step-number">3</span>
+                            <div>
+                                <p class="fw-bold mb-1">Leadership Development</p>
+                                <p class="small mb-0">Skills, service, public voice, and vocational training.</p>
+                            </div>
+                        </div>
+                        <div class="story-step">
+                            <span class="step-number">4</span>
+                            <div>
+                                <p class="fw-bold mb-1">Multiplication</p>
+                                <p class="small mb-0">Youth become mentors and catalysts for others.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
   <!-- Programs Section -->
 <section id="programs" class="py-5" style="background-color: #f8f1e9;">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="section-title" style="color: #723a22;">Our Programs</h2>
-            <p class="lead">Holistic initiatives empowering youth through skill-building, leadership, and community engagement</p>
+            <p class="eyebrow mb-2">What We Do</p>
+            <h2 class="section-title" style="color: #723a22;">A Global Youth Development Ecosystem</h2>
+            <p class="lead">Five connected impact hubs support a young person's journey from healing to leadership to opportunity.</p>
         </div>
         
         <ul class="nav nav-pills mb-4 justify-content-center program-tabs" id="programTabs">
             <li class="nav-item">
                 <a class="nav-link active" style="background-color: #723a22; color: white;" id="uganda-tab" data-bs-toggle="pill" href="#uganda-programs">Uganda Programs</a>
-            </li>
-
-                        <li class="nav-item">
-                <a class="nav-link" style="color: white;" id="usa-tab" data-bs-toggle="pill" href="#usa-programs"> </a>
             </li>
 
             <li class="nav-item">
@@ -476,7 +669,7 @@
                     <div class="accordion-item">
                         <h2 class="accordion-header">
                             <button class="accordion-button" type="button" style="background-color: #723a22; color: white;" data-bs-toggle="collapse" data-bs-target="#msika">
-                                Msika Kipaji Hub - Equipping Refugee Girls with Skills, Confidence & a Future
+                                Msika Kipaji - Girls Empowerment & Economic Hub
                             </button>
                         </h2>
                         <div id="msika" class="accordion-collapse collapse show" data-bs-parent="#ugandaAccordion">
@@ -540,7 +733,7 @@
                     <div class="accordion-item">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" style="background-color: #331e15; color: white;" data-bs-toggle="collapse" data-bs-target="#vor">
-                                Voice of Revival (VOR) Movement Hub
+                                Creative Arts & Voice Hub
                             </button>
                         </h2>
                         <div id="vor" class="accordion-collapse collapse" data-bs-parent="#ugandaAccordion">
@@ -574,7 +767,7 @@
                     <div class="accordion-item">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" style="background-color: #381e12; color: white;" data-bs-toggle="collapse" data-bs-target="#community">
-                                Community Engagement
+                                School Outreach & Community Engagement Hub
                             </button>
                         </h2>
                         <div id="community" class="accordion-collapse collapse" data-bs-parent="#ugandaAccordion">
@@ -623,11 +816,11 @@
                                             </ul>
                                         </div>
                                         <div class="col-md-6">
-                                            <div class="card h-100" style="background-color: #f8f1e9; border: 1px solid #ff4d00;">
+                                            <div class="card h-100" style="background-color: var(--surface-strong); border: 1px solid rgba(162, 198, 206, 0.4);">
                                                 <img src="images/img (27).jpg" class="card-img-top" alt="School Impact" style="height: 200px; object-fit: cover;">
                                                 <div class="card-body">
                                                     <h5 style="color: #723a22;">Impact</h5>
-                                                    <p>This program currently reaches over 1,500 - 1,700 students per year.</p>
+                                                    <p>This program is designed to reach 4,000 - 5,000 students annually through school-based leadership, mentorship, and faith expression.</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -641,7 +834,7 @@
                     <div class="accordion-item">
                         <h2 class="accordion-header">
                             <button class="accordion-button collapsed" type="button" style="background-color: #422519; color: white;" data-bs-toggle="collapse" data-bs-target="#other-programs">
-                                Additional Programs
+                                Leadership, Wellness & Economic Empowerment Hubs
                             </button>
                         </h2>
                         <div id="other-programs" class="accordion-collapse collapse" data-bs-parent="#ugandaAccordion">
@@ -652,8 +845,8 @@
                                         <div class="card h-100 border-0 shadow-sm">
                                             <img src="images/nice.jpg" class="card-img-top" alt="Music Hub" style="height: 200px; object-fit: cover;">
                                             <div class="card-body">
-                                                <h4 style="color: #723a22;">Vijana Music Hub</h4>
-                                                <p>A youth-run platform that bridges worship, music production, and career development.</p>
+                                                <h4 style="color: #723a22;">Creative Arts & Voice</h4>
+                                                <p>A youth-run platform that bridges storytelling, worship, music production, and career development.</p>
                                                 <ul>
                                                     <li>Digital tools and professional audio equipment</li>
                                                     <li>Training in music production, songwriting, and sound engineering</li>
@@ -669,8 +862,8 @@
                                         <div class="card h-100 border-0 shadow-sm">
                                             <img src="images/img (40).jpg" class="card-img-top" alt="Leadership Academy" style="height: 200px; object-fit: cover;">
                                             <div class="card-body">
-                                                <h4 style="color: #723a22;">Leadership Academy</h4>
-                                                <p>Empowering Purpose-Driven Leaders Rooted in Empathy, Service & Impact.</p>
+                                                <h4 style="color: #723a22;">Leadership & Transformation Hub</h4>
+                                                <p>Developing purpose-driven leaders rooted in empathy, service, and impact.</p>
                                                 <ul>
                                                     <li>10-week leadership development program</li>
                                                     <li>Weekly interactive leadership sessions</li>
@@ -734,7 +927,7 @@
                         <img src="images/crowd.jpg" class="card-img-top mb-3 rounded" alt="USA Vision" style="height: 200px; object-fit: cover;">
                         <h4>Our Vision for the USA</h4>
                         <p>We will serve over 100 youth through our Massachusetts-based programs, using arts and sport as powerful tools for healing, connection, and growth.</p>
-                        <a href="#contact" class="btn mt-3" style="background-color: #723a22; color: white;">Get Involved</a>
+                        <a href="#get-involved" class="btn mt-3" style="background-color: #723a22; color: white;">Get Involved</a>
                     </div>
                 </div>
             </div>
@@ -742,13 +935,57 @@
     </div>
 </section>
 
+<!-- Impact Stories Section -->
+<section id="impact" class="py-5 soft-section">
+    <div class="container">
+        <div class="row align-items-end mb-5">
+            <div class="col-lg-7">
+                <p class="eyebrow mb-2">In Their Own Words</p>
+                <h2 class="display-5 fw-bold mb-3">Stories That Keep the Movement Going</h2>
+                <p class="lead text-muted mb-0">The numbers matter, but the real story is what happens when a young person feels seen, supported, equipped, and sent.</p>
+            </div>
+            <div class="col-lg-5 mt-4 mt-lg-0">
+                <div class="story-panel">
+                    <h3 class="h5 mb-3" style="color: var(--metallic-gold);">The Revival Effect</h3>
+                    <p class="mb-0">Youth become mentors. Skills spread through schools and communities. Leadership multiplies across networks. Young people shift from recipients of change to catalysts of change.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="mb-4 position-relative">VRC did not just support me, it showed me who I could become.</p>
+                    <h3 class="h6 mb-1">Amina</h3>
+                    <p class="small text-muted mb-0">VRC Scholar, Uganda</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="mb-4 position-relative">I watched my daughter rebuild confidence, learn skills, and begin dreaming about her future again.</p>
+                    <h3 class="h6 mb-1">Mary</h3>
+                    <p class="small text-muted mb-0">Parent, Kampala</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <p class="mb-4 position-relative">VRC gave me community, faith, and a place to lead with others who understand my story.</p>
+                    <h3 class="h6 mb-1">David</h3>
+                    <p class="small text-muted mb-0">Youth Leader, Boston</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
     <!-- Team Section -->
-<div class="team-section">
-  <h2>Our Team</h2>
-  <p class="subtitle">Meet the passionate youth leaders and change-makers behind Vijana Revival Catalysts</p>
+<div class="team-section" id="team">
+  <p class="eyebrow mb-2">The People</p>
+  <h2>Meet the Faces Behind VRC</h2>
+  <p class="subtitle">Every person on this team has a story with VRC. This is more than work, it is community.</p>
   
   <div class="team-intro">
-    <p>At Vijana Revival Catalysts (VRC), we believe in the power of youth-led leadership, faith-driven service, and community-rooted transformation. Our team is made up of passionate young leaders, mentors, and change-makers, many of whom are refugees or come from under-resourced communities themselves.</p>
+    <p>At Vijana Revival Catalysts (VRC), we believe in the power of youth-led leadership, faith-driven service, and community-rooted transformation. Our team leads with lived experience, compassion, creativity, and conviction.</p>
   </div>
   
   <div class="team-container">
@@ -802,7 +1039,7 @@
   </div>
   
   <div class="team-cta">
-    <p>Want to meet the rest of our amazing team and learn about how you can join our movement?</p>
+    <p>Belonging changes everything. Meet the rest of our team and learn how you can join the movement.</p>
     <a href="our-team.html" class="read-more-btn">Read More About Our Team</a>
   </div>
 </div>
@@ -880,7 +1117,7 @@
 }
 
 .position {
-  color: #e74c3c;
+  color: var(--pacific-blue);
   font-weight: 600;
   margin: 0 0 12px;
 }
@@ -907,8 +1144,8 @@
 
 .read-more-btn {
   display: inline-block;
-  background-color: #3498db;
-  color: white;
+  background-color: var(--metallic-gold);
+  color: var(--jet-black);
   padding: 12px 30px;
   border-radius: 50px;
   text-decoration: none;
@@ -917,7 +1154,8 @@
 }
 
 .read-more-btn:hover {
-  background-color: #2980b9;
+  background-color: var(--pacific-blue);
+  color: var(--white);
   transform: translateY(-2px);
   box-shadow: 0 5px 15px rgba(0,0,0,0.1);
 }
@@ -938,8 +1176,9 @@
 <section id="donate" class="py-5 bg-light">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold text-primary">Support Our Mission</h2>
-            <p class="lead text-muted">Your donation empowers youth to become catalysts for change in their communities</p>
+            <p class="eyebrow mb-2">Take Action</p>
+            <h2 class="display-5 fw-bold text-primary">Be the Reason a Young Person Succeeds</h2>
+            <p class="lead text-muted">Your support fuels mentorship, leadership, education, and opportunity for the next generation.</p>
         </div>
         
         <div class="row g-4">
@@ -955,10 +1194,10 @@
                                 <h3 class="mb-3">Make a Difference Today</h3>
                                 <p>Your generous contribution helps us:</p>
                                 <ul class="mb-4">
-                                    <li>Provide vocational training to refugee girls</li>
-                                    <li>Support leadership development programs</li>
-                                    <li>Fund community outreach initiatives</li>
-                                    <li>Create safe spaces for youth empowerment</li>
+                                    <li>Provide monthly mentorship support</li>
+                                    <li>Support leadership development and academic guidance</li>
+                                    <li>Fund scholarships and education pathways</li>
+                                    <li>Create safe, faith-centered spaces for healing and belonging</li>
                                 </ul>
                                 <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true"><button class="btn btn-warning btn-lg w-100 fw-bold mt-auto" 
                                         data-zeffy-form="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true">
@@ -982,8 +1221,8 @@
                         
                         <div class="mb-4">
                             <div class="d-flex justify-content-between mb-2">
-                                <span class="fw-bold">$50</span>
-                                <span>Supplies for one vocational student</span>
+                                <span class="fw-bold">$25</span>
+                                <span>Monthly mentorship support</span>
                             </div>
                             <div class="progress" style="height: 8px;">
                                 <div class="progress-bar bg-warning" role="progressbar" style="width: 70%"></div>
@@ -992,8 +1231,8 @@
                         
                         <div class="mb-4">
                             <div class="d-flex justify-content-between mb-2">
-                                <span class="fw-bold">$150</span>
-                                <span>Supports a youth leader for one month</span>
+                                <span class="fw-bold">$100</span>
+                                <span>Leadership development + academic support</span>
                             </div>
                             <div class="progress" style="height: 8px;">
                                 <div class="progress-bar bg-warning" role="progressbar" style="width: 40%"></div>
@@ -1002,8 +1241,8 @@
                         
                         <div class="mb-4">
                             <div class="d-flex justify-content-between mb-2">
-                                <span class="fw-bold">$500</span>
-                                <span>Funds a community outreach event</span>
+                                <span class="fw-bold">$500/year</span>
+                                <span>Full scholarship + mentorship</span>
                             </div>
                             <div class="progress" style="height: 8px;">
                                 <div class="progress-bar bg-warning" role="progressbar" style="width: 25%"></div>
@@ -1036,12 +1275,13 @@
     </div>
 </section>
 
-<!-- Other Ways to Give Section -->
-<section id="other-ways" class="py-5 bg-white">
+<!-- Get Involved Section -->
+<section id="get-involved" class="py-5 bg-white">
     <div class="container">
         <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold text-primary">Other Ways to Support</h2>
-            <p class="lead text-muted">Multiple pathways to contribute to our mission</p>
+            <p class="eyebrow mb-2">Join Us</p>
+            <h2 class="display-5 fw-bold text-primary">There Is a Place for You in This Story</h2>
+            <p class="lead text-muted">You do not have to be from Uganda or have a big budget. Everyone has something to give, and every act of generosity creates a ripple.</p>
         </div>
         
         <div class="row g-4">
@@ -1051,9 +1291,9 @@
                         <div class="icon-circle mx-auto mb-3 bg-warning text-white">
                             <i class="bi bi-envelope-fill fs-3"></i>
                         </div>
-                        <h4>Mail a Check</h4>
-                        <p class="text-muted">Send your donation to:</p>
-                        <p class="fw-bold">647 Warren St<br>Dorchester, MA 02121</p>
+                        <h4>Give Financially</h4>
+                        <p class="text-muted">Your gift pays for mentorship, school support, workshops, and youth leadership opportunities.</p>
+                        <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="btn btn-outline-primary">Donate Now</a>
                     </div>
                 </div>
             </div>
@@ -1064,9 +1304,9 @@
                         <div class="icon-circle mx-auto mb-3 bg-warning text-white">
                             <i class="bi bi-arrow-repeat fs-3"></i>
                         </div>
-                        <h4>Monthly Giving</h4>
-                        <p class="text-muted">Set up automatic recurring donations through our secure platform for sustained impact.</p>
-                        <a href="programs.html" class="btn btn-outline-primary">Learn More</a>
+                        <h4>Volunteer Your Time</h4>
+                        <p class="text-muted">Teach, mentor, counsel, create, translate, organize, or simply show up consistently.</p>
+                        <a href="#contact" class="btn btn-outline-primary">Get in Touch</a>
                     </div>
                 </div>
             </div>
@@ -1077,9 +1317,9 @@
                         <div class="icon-circle mx-auto mb-3 bg-warning text-white">
                             <i class="bi bi-building fs-3"></i>
                         </div>
-                        <h4>Matching Gifts</h4>
-                        <p class="text-muted">Many employers match charitable contributions - double your impact!</p>
-                        <a href="programs.html" class="btn btn-outline-primary">Match</a>
+                        <h4>Partner With Us</h4>
+                        <p class="text-muted">Churches, schools, foundations, and organizations can help expand the ecosystem.</p>
+                        <a href="https://forms.gle/YAMsvbDDyff3F6Au9" class="btn btn-outline-primary">Start a Conversation</a>
                     </div>
                 </div>
             </div>
@@ -1100,7 +1340,7 @@
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="partner-card text-center p-3">
                     <div class="logo-circle mx-auto mb-3">
-                        <img src="logo.png" alt="Tropical High School" class="img-fluid">
+                        <img src="images/logo.png" alt="Tropical High School" class="img-fluid">
                     </div>
                     <h6 class="mb-1">Tropical High School</h6>
                     <p class="small text-muted mb-1">Education Partner</p>
@@ -1110,7 +1350,7 @@
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="partner-card text-center p-3">
                     <div class="logo-circle mx-auto mb-3">
-                        <img src="logo.png" alt="St. Mbuga Vocational" class="img-fluid">
+                        <img src="images/logo.png" alt="St. Mbuga Vocational" class="img-fluid">
                     </div>
                     <h6 class="mb-1">St. Mbuga Vocational</h6>
                     <p class="small text-muted mb-1">Skills Development</p>
@@ -1120,7 +1360,7 @@
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="partner-card text-center p-3">
                     <div class="logo-circle mx-auto mb-3">
-                        <img src="logo.png" alt="CELPA UGANDA" class="img-fluid">
+                        <img src="images/logo.png" alt="CELPA UGANDA" class="img-fluid">
                     </div>
                     <h6 class="mb-1">CELPA UGANDA</h6>
                     <p class="small text-muted mb-1">Community Development</p>
@@ -1130,7 +1370,7 @@
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="partner-card text-center p-3">
                     <div class="logo-circle mx-auto mb-3">
-                        <img src="logo.png" alt="BEERI MINISTRIES" class="img-fluid">
+                        <img src="images/logo.png" alt="BEERI MINISTRIES" class="img-fluid">
                     </div>
                     <h6 class="mb-1">BEERI MINISTRIES</h6>
                     <p class="small text-muted mb-1">Faith Partnership</p>
@@ -1140,7 +1380,7 @@
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="partner-card text-center p-3">
                     <div class="logo-circle mx-auto mb-3">
-                        <img src="logo.png" alt="FREEWORSHIPPER" class="img-fluid">
+                        <img src="images/logo.png" alt="FREEWORSHIPPER" class="img-fluid">
                     </div>
                     <h6 class="mb-1">FREEWORSHIPPER</h6>
                     <p class="small text-muted mb-1">Creative Ministry</p>
@@ -1171,18 +1411,18 @@
 <style>
     /* Shared Styles */
     .text-primary {
-        color: #003f7d !important;
+        color: var(--pacific-blue) !important;
     }
     .bg-primary {
-        background-color: #003f7d !important;
+        background-color: var(--jet-black) !important;
     }
     .bg-warning {
-        background-color: #ff4d00 !important;
+        background-color: var(--metallic-gold) !important;
     }
     .btn-warning {
-        background-color: #ff4d00;
-        border-color: #ff4d00;
-        color: white;
+        background-color: var(--metallic-gold);
+        border-color: var(--metallic-gold);
+        color: var(--jet-black);
     }
     
     /* Section Styles */
@@ -1215,7 +1455,7 @@
         width: 100px;
         height: 100px;
         border-radius: 50%;
-        border: 2px solid #ff4d00;
+        border: 2px solid var(--metallic-gold);
         padding: 10px;
         display: flex;
         align-items: center;
@@ -1246,6 +1486,263 @@
     }
 </style>
 
+<style>
+    /* Brand refresh overrides */
+    section[style*="background-color: #f8f1e9"],
+    section.bg-light,
+    #get-involved {
+        background: linear-gradient(180deg, #f6fbfc 0%, #ffffff 100%) !important;
+    }
+
+    section[style*="background-color: #2a2a2a"],
+    .team-cta,
+    footer {
+        background: var(--jet-black) !important;
+    }
+
+    .card {
+        border: 1px solid rgba(162, 198, 206, 0.28) !important;
+        border-radius: 22px !important;
+        overflow: hidden;
+        box-shadow: 0 16px 40px rgba(23, 38, 41, 0.08) !important;
+    }
+
+    .card[style*="background-color: #3a3a3a"] {
+        background: rgba(254, 254, 254, 0.08) !important;
+        border-color: rgba(162, 198, 206, 0.22) !important;
+    }
+
+    .card h3[style],
+    .card h4[style],
+    .card h5[style],
+    h2[style],
+    h3[style] {
+        color: var(--metallic-gold) !important;
+    }
+
+    .accordion-button[style] {
+        background: var(--jet-black) !important;
+        color: var(--white) !important;
+        font-weight: 700;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background: linear-gradient(90deg, var(--jet-black), #25464d) !important;
+        color: var(--white) !important;
+        box-shadow: none;
+    }
+
+    .program-tabs .nav-link {
+        border-radius: 999px;
+        margin: 0 6px;
+    }
+
+    .program-tabs .nav-link[style] {
+        background: var(--jet-black) !important;
+        color: var(--white) !important;
+    }
+
+    .program-tabs .nav-link.active {
+        background: var(--metallic-gold) !important;
+        color: var(--jet-black) !important;
+    }
+
+    .impact-badge[style],
+    .card[style*="background-color: #8B4513"],
+    .card[style*="background-color: #f8f1e9"] {
+        background: var(--light-blue) !important;
+        color: var(--jet-black) !important;
+        border-color: var(--light-blue) !important;
+    }
+
+    .team-section {
+        background: var(--white);
+    }
+
+    .team-section h2 {
+        color: var(--jet-black);
+    }
+
+    .position {
+        color: var(--pacific-blue);
+    }
+
+    .read-more-btn,
+    .btn-outline-primary {
+        border-color: var(--pacific-blue) !important;
+        color: var(--pacific-blue) !important;
+        background: transparent !important;
+    }
+
+    .read-more-btn:hover,
+    .btn-outline-primary:hover {
+        background: var(--pacific-blue) !important;
+        color: var(--white) !important;
+    }
+
+    /* Cohesive palette pass */
+    :root {
+        --surface: #f6fbfc;
+        --surface-strong: #eaf5f7;
+        --ink-muted: #5f7074;
+        --gold-soft: rgba(200, 170, 43, 0.14);
+        --blue-soft: rgba(162, 198, 206, 0.24);
+    }
+
+    body {
+        background: var(--surface);
+    }
+
+    section {
+        scroll-margin-top: 82px;
+    }
+
+    .lead,
+    .text-muted,
+    .subtitle,
+    .team-intro,
+    .team-bio,
+    .bio {
+        color: var(--ink-muted) !important;
+    }
+
+    #about .lead,
+    #contact .lead,
+    footer .text-muted,
+    footer p {
+        color: rgba(254, 254, 254, 0.72) !important;
+    }
+
+    .section-title,
+    .team-section h2,
+    .card h3[style],
+    .card h4[style],
+    .card h5[style],
+    h2[style],
+    h3[style] {
+        color: var(--jet-black) !important;
+    }
+
+    #about h2[style],
+    #about h3[style],
+    #about h5[style],
+    #contact h2,
+    .mission-quote h2,
+    .mission-quote h3[style] {
+        color: var(--white) !important;
+    }
+
+    .section-title:after {
+        background: var(--metallic-gold);
+        border-radius: 999px;
+        height: 3px;
+        width: 64px;
+    }
+
+    .eyebrow {
+        color: var(--pacific-blue);
+    }
+
+    #about .eyebrow,
+    #contact .eyebrow,
+    .mission-quote .eyebrow {
+        color: var(--metallic-gold);
+    }
+
+    .impact-card,
+    .story-panel,
+    .testimonial-card,
+    .team-card,
+    .team-cta,
+    .partner-card,
+    .card {
+        background: var(--white) !important;
+        border: 1px solid rgba(162, 198, 206, 0.34) !important;
+        box-shadow: 0 16px 38px rgba(23, 38, 41, 0.075) !important;
+    }
+
+    #about .card,
+    #contact .rounded-4 {
+        background: rgba(254, 254, 254, 0.075) !important;
+        border-color: rgba(162, 198, 206, 0.22) !important;
+        box-shadow: none !important;
+    }
+
+    .icon-circle,
+    .logo-circle {
+        background: var(--gold-soft) !important;
+        border-color: rgba(200, 170, 43, 0.32) !important;
+        color: var(--jet-black) !important;
+    }
+
+    .progress {
+        background: var(--surface-strong);
+    }
+
+    .progress-bar {
+        background-color: var(--pacific-blue) !important;
+    }
+
+    .program-tabs .nav-link[style],
+    .accordion-button[style] {
+        background: var(--jet-black) !important;
+    }
+
+    .program-tabs .nav-link.active,
+    .accordion-button:not(.collapsed) {
+        background: var(--pacific-blue) !important;
+        color: var(--white) !important;
+    }
+
+    .impact-badge[style],
+    .card[style*="background-color: #8B4513"],
+    .card[style*="background-color: #f8f1e9"] {
+        background: var(--surface-strong) !important;
+        color: var(--jet-black) !important;
+        border-color: rgba(162, 198, 206, 0.4) !important;
+    }
+
+    .btn,
+    .btn-primary,
+    .btn-warning {
+        background: var(--metallic-gold) !important;
+        border-color: var(--metallic-gold) !important;
+        color: var(--jet-black) !important;
+    }
+
+    .btn:hover,
+    .btn-primary:hover,
+    .btn-warning:hover {
+        background: var(--pacific-blue) !important;
+        border-color: var(--pacific-blue) !important;
+        color: var(--white) !important;
+    }
+</style>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5" style="background: var(--jet-black); color: var(--white);">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <p class="eyebrow mb-2">Get Involved</p>
+                <h2 class="display-6 fw-bold mb-3">Give today. Empower a leader. Transform a life. Change a community.</h2>
+                <p class="lead mb-0">Whether you give, partner, volunteer, or open a door, your support helps young people move from hardship to healing, purpose, leadership, and opportunity.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="p-4 rounded-4" style="background: rgba(254,254,254,0.08); border: 1px solid rgba(162,198,206,0.25);">
+                    <p class="mb-2"><strong>Email:</strong> info@vijanarevivalcatalysts.org</p>
+                    <p class="mb-2"><strong>Address:</strong> 647 Warren St, Dorchester, MA 02121</p>
+                    <p class="mb-4"><strong>Registered:</strong> EIN 33-2784466 | Uganda NGO 80034234551727</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="btn btn-primary">Donate Now</a>
+                        <a href="https://forms.gle/YAMsvbDDyff3F6Au9" class="btn btn-outline-light">Partner With Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
    <!-- Footer -->
 <footer class="bg-black text-white pt-5 pb-4">
     <div class="container">
@@ -1265,12 +1762,12 @@
             <div class="col-lg-4">
                 <h4 class="text-uppercase fw-bold mb-4">Quick Links</h4>
                 <ul class="list-unstyled">
-                    <li class="mb-2"><a href="#home" class="text-white text-decoration-none hover-text-primary">Home</a></li>
-                    <li class="mb-2"><a href="#about" class="text-white text-decoration-none hover-text-primary">About Us</a></li>
+                    <li class="mb-2"><a href="#story" class="text-white text-decoration-none hover-text-primary">Our Story</a></li>
                     <li class="mb-2"><a href="#programs" class="text-white text-decoration-none hover-text-primary">Programs</a></li>
+                    <li class="mb-2"><a href="#impact" class="text-white text-decoration-none hover-text-primary">Impact</a></li>
                     <li class="mb-2"><a href="#team" class="text-white text-decoration-none hover-text-primary">Our Team</a></li>
                     <li class="mb-2"><a href="https://www.zeffy.com/en-US/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="text-white text-decoration-none hover-text-primary">Donate</a></li>
-                    <li class="mb-2"><a href="#partners" class="text-white text-decoration-none hover-text-primary">Partners</a></li>
+                    <li class="mb-2"><a href="#get-involved" class="text-white text-decoration-none hover-text-primary">Get Involved</a></li>
                 </ul>
             </div>
             
@@ -1290,14 +1787,12 @@
         
         <div>
             <p>USA 501(c)(3) non-profit IRS Tax ID / EIN: 33-2784466 | Uganda Registered NGO: 80034234551727</p>
-            <p>&copy; 2025 Vijana Revival Catalysts, All Rights Reserved</p>
+            <p>&copy; 2026 Vijana Revival Catalysts, All Rights Reserved</p>
         </div>
     </div>
 </footer>
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Zeffy Script -->
-    <script src="https://zeffy-scripts.s3.ca-central-1.amazonaws.com/embed-form-script.min.js"></script>
     <script>
         // Initialize Zeffy donation forms
         document.addEventListener('DOMContentLoaded', function() {
@@ -1317,7 +1812,7 @@
                     const target = document.querySelector(this.getAttribute('href'));
                     if (target) {
                         window.scrollTo({
-                            top: target.offsetTop - 80,
+                            top: target.offsetTop - 62,
                             behavior: 'smooth'
                         });
                     }

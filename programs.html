@@ -14,13 +14,18 @@
     
     <style>
         :root {
-            --primary: #003f7d;
-            --secondary: #ff4d00;
-            --accent: #008807;
-            --dark: #001838;
-            --light: #f8f9fa;
-            --dark-gray: #3c3c3c;
-            --light-gray: #e0e0e0;
+            --metallic-gold: #C8AA2B;
+            --jet-black: #172629;
+            --white: #FEFEFE;
+            --light-blue: #A2C6CE;
+            --pacific-blue: #40B6CE;
+            --primary: var(--pacific-blue);
+            --secondary: var(--metallic-gold);
+            --accent: var(--light-blue);
+            --dark: var(--jet-black);
+            --light: #f6fbfc;
+            --dark-gray: #243538;
+            --light-gray: #e8f3f5;
         }
         
         body {
@@ -56,7 +61,7 @@
         }
 
         .navbar-brand:hover {
-            color: orange;
+            color: var(--metallic-gold);
         }
         
         .navbar-nav .nav-link {
@@ -69,7 +74,7 @@
         }
         
         .navbar-nav .nav-link:hover {
-            color: orange;
+            color: var(--metallic-gold);
         }
 
         /* White navbar toggler for mobile */
@@ -198,6 +203,286 @@
             color: white;
         }
 
+        /* VRC UX refresh */
+        :root {
+            --metallic-gold: #C8AA2B;
+            --jet-black: #172629;
+            --white: #FEFEFE;
+            --light-blue: #A2C6CE;
+            --pacific-blue: #40B6CE;
+            --primary: var(--pacific-blue);
+            --secondary: var(--metallic-gold);
+            --accent: var(--light-blue);
+            --dark: var(--jet-black);
+            --light: #f6fbfc;
+            --dark-gray: #243538;
+            --light-gray: #e8f3f5;
+        }
+
+        body {
+            color: var(--jet-black);
+            padding-top: 62px;
+            background: var(--white);
+        }
+
+        .navbar {
+            background: rgba(23, 38, 41, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(162, 198, 206, 0.16);
+            box-shadow: 0 10px 30px rgba(23, 38, 41, 0.12);
+            padding: 8px 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            letter-spacing: -0.01em;
+            color: var(--white);
+        }
+
+        .navbar-brand img {
+            height: 32px !important;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover,
+        .navbar-nav .nav-link:hover {
+            color: var(--metallic-gold);
+        }
+
+        .navbar-brand:hover img {
+            transform: scale(1.04);
+        }
+
+        .navbar-nav .nav-link {
+            color: rgba(254, 254, 254, 0.86);
+            font-size: 0.93rem;
+            font-weight: 600;
+            margin: 0 2px;
+            padding: 7px 10px;
+            border-radius: 999px;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            background: rgba(162, 198, 206, 0.1);
+        }
+
+        .btn {
+            background: var(--metallic-gold);
+            border-color: var(--metallic-gold);
+            border-radius: 999px;
+            color: var(--jet-black);
+            font-weight: 700;
+        }
+
+        .btn:hover {
+            background: var(--pacific-blue);
+            border-color: var(--pacific-blue);
+            color: var(--white);
+        }
+
+        .navbar .btn {
+            box-shadow: none;
+            font-size: 0.9rem;
+            padding: 7px 16px;
+        }
+
+        .eyebrow {
+            color: var(--pacific-blue);
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .program-hero {
+            height: 62vh;
+            margin-bottom: 0;
+        }
+
+        .program-hero-content {
+            background: linear-gradient(135deg, rgba(23, 38, 41, 0.88), rgba(23, 38, 41, 0.42));
+            padding: clamp(2rem, 5vw, 4rem);
+        }
+
+        .program-title {
+            letter-spacing: -0.03em;
+            text-shadow: none;
+        }
+
+        .program-subtitle {
+            color: rgba(254, 254, 254, 0.9);
+            text-shadow: none;
+        }
+
+        .programs-nav {
+            background: rgba(254, 254, 254, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(162, 198, 206, 0.28);
+            box-shadow: 0 10px 30px rgba(23, 38, 41, 0.08);
+            padding: 14px 0;
+            top: 62px;
+        }
+
+        .program-link {
+            color: var(--jet-black);
+            padding: 9px 16px;
+        }
+
+        .program-link:hover,
+        .program-link.active {
+            background: var(--jet-black);
+            color: var(--white);
+        }
+
+        .program-section {
+            margin-bottom: 70px;
+        }
+
+        .program-content {
+            background: linear-gradient(180deg, #f6fbfc 0%, #ffffff 28%);
+        }
+
+        .card,
+        .gallery-image {
+            border: 1px solid rgba(162, 198, 206, 0.32);
+            border-radius: 24px;
+            box-shadow: 0 18px 45px rgba(23, 38, 41, 0.08);
+            overflow: hidden;
+        }
+
+        .impact-stats,
+        footer {
+            background: var(--jet-black) !important;
+        }
+
+        .program-feature-icon,
+        .text-primary {
+            color: var(--pacific-blue) !important;
+        }
+
+        .bg-primary {
+            background-color: var(--jet-black) !important;
+        }
+
+        .bg-warning {
+            background-color: var(--metallic-gold) !important;
+        }
+
+        .hover-text-primary:hover {
+            color: var(--metallic-gold) !important;
+        }
+
+        /* Cohesive palette pass */
+        :root {
+            --surface: #f6fbfc;
+            --surface-strong: #eaf5f7;
+            --ink-muted: #5f7074;
+            --gold-soft: rgba(200, 170, 43, 0.14);
+            --blue-soft: rgba(162, 198, 206, 0.24);
+        }
+
+        section {
+            scroll-margin-top: 104px;
+        }
+
+        .program-content,
+        .program-gallery {
+            background: linear-gradient(180deg, var(--surface) 0%, var(--white) 34%) !important;
+        }
+
+        .lead,
+        .program-subtitle + p,
+        footer p,
+        footer .text-muted {
+            color: var(--ink-muted) !important;
+        }
+
+        .program-hero .program-subtitle,
+        footer p,
+        footer .text-muted {
+            color: rgba(254, 254, 254, 0.72) !important;
+        }
+
+        h2,
+        h3,
+        h4,
+        .card h5 {
+            color: var(--jet-black);
+        }
+
+        .program-hero .eyebrow,
+        .impact-stats .eyebrow {
+            color: var(--metallic-gold);
+        }
+
+        .program-link {
+            background: var(--white);
+            border: 1px solid rgba(162, 198, 206, 0.38);
+        }
+
+        .program-link:hover,
+        .program-link.active {
+            background: var(--pacific-blue);
+            border-color: var(--pacific-blue);
+            color: var(--white);
+        }
+
+        .program-feature,
+        .card,
+        .gallery-image {
+            background: var(--white);
+            border: 1px solid rgba(162, 198, 206, 0.34);
+            border-radius: 24px;
+            box-shadow: 0 16px 38px rgba(23, 38, 41, 0.075);
+        }
+
+        .program-feature {
+            height: 100%;
+            padding: 28px;
+        }
+
+        .program-feature-icon {
+            color: var(--pacific-blue) !important;
+        }
+
+        .impact-stats {
+            border-radius: 28px;
+            margin: 0 0 70px;
+        }
+
+        .stat-number {
+            color: var(--metallic-gold);
+        }
+
+        .stat-label {
+            color: rgba(254, 254, 254, 0.76);
+        }
+
+        .progress {
+            background: var(--surface-strong);
+        }
+
+        .progress-bar {
+            background-color: var(--pacific-blue) !important;
+        }
+
+        .btn,
+        .btn-primary {
+            background: var(--metallic-gold) !important;
+            border-color: var(--metallic-gold) !important;
+            color: var(--jet-black) !important;
+        }
+
+        .btn:hover,
+        .btn-primary:hover {
+            background: var(--pacific-blue) !important;
+            border-color: var(--pacific-blue) !important;
+            color: var(--white) !important;
+        }
+
         /* Responsive adjustments */
         @media (max-width: 992px) {
             .program-title {
@@ -237,8 +522,8 @@
 <!-- Navigation -->
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-        <a class="navbar-brand" href="index.html">
-            <img src="logo.png" alt="Vijana Revival Catalysts Logo" class="d-inline-block align-top me-2" style="height: 40px;">
+        <a class="navbar-brand" href="index.html#home-carousel">
+            <img src="images/logo.png" alt="Vijana Revival Catalysts Logo" class="d-inline-block align-top">
             Vijana Revival Catalysts
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -246,24 +531,13 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle active" href="#" id="programsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Programs</a>
-                    <ul class="dropdown-menu" aria-labelledby="programsDropdown">
-                        <li><a class="dropdown-item" href="programs.html">Msika Kipaji Hub</a></li>
-                        <li><a class="dropdown-item" href="program-vor.html">Voice of Revival Movement</a></li>
-                        <li><a class="dropdown-item" href="program-leadership.html">Leadership Academy</a></li>
-                        <li><a class="dropdown-item" href="program-community.html">Community Engagement</a></li>
-                        <li><a class="dropdown-item" href="program-usa.html">USA Programs</a></li>
-                    </ul>
-                </li>
+                <li class="nav-item"><a class="nav-link" href="index.html#story">Our Story</a></li>
+                <li class="nav-item"><a class="nav-link active" href="index.html#programs">Programs</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#impact">Impact</a></li>
                 <li class="nav-item"><a class="nav-link" href="our-team.html">Team</a></li>
-                <li class="nav-item"><a class="nav-link" href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true">Donate</a></li>
-                <li class="nav-item"><a class="nav-link" href="https://forms.gle/YAMsvbDDyff3F6Au9">Partners</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                <li class="nav-item"><a class="nav-link" href="index.html#get-involved">Get Involved</a></li>
             </ul>
-            <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true"><button class="btn btn-primary ms-3" >Donate Now</button></a>
+            <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true"><button class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Support VRC</button></a>
         </div>
     </div>
 </nav>
@@ -272,11 +546,10 @@
 <div class="programs-nav">
     <div class="container">
         <div class="d-flex flex-wrap justify-content-center gap-3">
-            <a href="programs.html" class="program-link active">Msika Kipaji Hub</a>
-            <a href="program-vor.html" class="program-link">Voice of Revival</a>
+            <a href="index.html#programs" class="program-link">All Programs</a>
+            <a href="programs.html" class="program-link active">Msika Kipaji</a>
             <a href="program-leadership.html" class="program-link">Leadership Academy</a>
-            <a href="program-community.html" class="program-link">Community Engagement</a>
-            <a href="program-usa.html" class="program-link">USA Programs</a>
+            <a href="index.html#get-involved" class="program-link">Get Involved</a>
         </div>
     </div>
 </div>
@@ -286,8 +559,10 @@
     <img src="images/worship.jpg" alt="Msika Kipaji Hub - Vocational Training" class="program-hero-image">
     <div class="program-hero-content">
         <div class="container">
+            <p class="eyebrow mb-2">Girls Empowerment & Economic Hub</p>
             <h1 class="program-title">Msika Kipaji Hub</h1>
-            <p class="program-subtitle">Equipping Refugee Girls with Skills, Confidence & a Future</p>
+            <p class="program-subtitle">Equipping refugee and underserved girls with skills, confidence, mentorship, and pathways to independence.</p>
+            <a href="#program-story" class="btn btn-primary btn-lg mt-3">Follow the Journey</a>
         </div>
     </div>
 </section>
@@ -296,11 +571,12 @@
 <section class="program-content">
     <div class="container">
         <!-- Introduction -->
-        <div class="program-section">
+        <div class="program-section" id="program-story">
             <div class="row">
                 <div class="col-lg-8 mx-auto">
-                    <h2 class="text-center mb-4">Transforming Lives Through Skills and Mentorship</h2>
-                    <p class="lead text-center">Msika Kipaji Hub is our flagship vocational training and mentorship program dedicated to empowering young refugee women with practical skills, confidence, and purpose.</p>
+                    <p class="eyebrow text-center mb-2">From Potential to Opportunity</p>
+                    <h2 class="text-center mb-4">Transforming Lives Through Skills, Mentorship, and Belonging</h2>
+                    <p class="lead text-center">Msika Kipaji Hub is our flagship vocational training and mentorship program dedicated to empowering young refugee and underserved women with practical skills, confidence, and purpose.</p>
                     
                     <p>In refugee communities, young women often face significant barriers to education and economic opportunities. Msika Kipaji (which translates to "Talent Market" in Swahili) addresses these challenges by providing comprehensive training, mentorship, and resources that enable participants to achieve economic independence and personal growth.</p>
                     
@@ -620,12 +896,12 @@
             <div class="col-lg-4">
                 <h4 class="text-uppercase fw-bold mb-4">Quick Links</h4>
                 <ul class="list-unstyled">
-                    <li class="mb-2"><a href="index.html" class="text-white text-decoration-none hover-text-primary">Home</a></li>
-                    <li class="mb-2"><a href="index.html#about" class="text-white text-decoration-none hover-text-primary">About Us</a></li>
-                    <li class="mb-2"><a href="program-msika.html" class="text-white text-decoration-none hover-text-primary">Programs</a></li>
+                    <li class="mb-2"><a href="index.html#story" class="text-white text-decoration-none hover-text-primary">Our Story</a></li>
+                    <li class="mb-2"><a href="index.html#programs" class="text-white text-decoration-none hover-text-primary">Programs</a></li>
+                    <li class="mb-2"><a href="index.html#impact" class="text-white text-decoration-none hover-text-primary">Impact</a></li>
                     <li class="mb-2"><a href="our-team.html" class="text-white text-decoration-none hover-text-primary">Our Team</a></li>
                     <li class="mb-2"><a href="https://www.zeffy.com/en-US/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="text-white text-decoration-none hover-text-primary">Donate</a></li>
-                    <li class="mb-2"><a href="index.html#partners" class="text-white text-decoration-none hover-text-primary">Partners</a></li>
+                    <li class="mb-2"><a href="index.html#get-involved" class="text-white text-decoration-none hover-text-primary">Get Involved</a></li>
                 </ul>
             </div>
             
@@ -645,15 +921,13 @@
         
         <div class="copyright text-center text-muted pt-3">
             <p class="small">USA 501(c)(3) non-profit IRS Tax ID / EIN: 33-2784466 | Uganda Registered NGO: 80034234551727</p>
-            <p class="small">&copy; 2025 Vijana Revival Catalysts, All Rights Reserved</p>
+            <p class="small">&copy; 2026 Vijana Revival Catalysts, All Rights Reserved</p>
         </div>
     </div>
 </footer>
 
 <!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<!-- Zeffy Script -->
-<script src="https://zeffy-scripts.s3.ca-central-1.amazonaws.com/embed-form-script.min.js"></script>
 <script>
     // Initialize Zeffy donation forms
     document.addEventListener('DOMContentLoaded', function() {
@@ -673,7 +947,7 @@
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
                     window.scrollTo({
-                        top: target.offsetTop - 80,
+                        top: target.offsetTop - 62,
                         behavior: 'smooth'
                     });
                 }
