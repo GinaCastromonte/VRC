@@ -1,808 +1,213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Team - Vijana Revival Catalysts</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-    <script src="https://zeffy-scripts.s3.ca-central-1.amazonaws.com/embed-form-script.min.js"></script>
-    
-    <style>
-        :root {
-            --metallic-gold: #C8AA2B;
-            --jet-black: #172629;
-            --white: #FEFEFE;
-            --light-blue: #A2C6CE;
-            --pacific-blue: #40B6CE;
-            --primary: var(--pacific-blue);
-            --secondary: var(--metallic-gold);
-            --accent: var(--light-blue);
-            --dark: var(--jet-black);
-            --light: #f6fbfc;
-            --dark-gray: #243538;
-            --light-gray: #e8f3f5;
-        }
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            color: #333;
-            overflow-x: hidden;
-            padding-top: 70px;
-        }
-        
-        h1, h2, h3, h4, h5, .display-1, .display-2, .display-3 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-        }
-        
-        /* Navigation */
-        .navbar {
-            background: rgba(27, 11, 11, 0.95);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            padding: 15px 0;
-        }
-        
-        .btn {
-            background: rgba(255, 132, 0, 0.95);
-        }
-
-        .btn:hover {
-            background: rgba(255, 188, 2, 0.95);
-        }
-        
-        .navbar-brand {
-            font-weight: 800;
-            color: var(--light-gray);
-        }
-
-        .navbar-brand:hover {
-            color: var(--metallic-gold);
-        }
-        
-        .navbar-nav .nav-link {
-            font-weight: 500;
-            padding: 8px 15px;
-            border-radius: 4px;
-            margin: 0 5px;
-            transition: all 0.3s;
-            color: var(--light-gray);
-        }
-        
-        .navbar-nav .nav-link:hover {
-            color: var(--metallic-gold);
-        }
-
-        /* White navbar toggler for mobile */
-        .navbar-toggler {
-            border-color: rgba(255,255,255,0.5);
-        }
-        
-        .navbar-toggler-icon {
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-        }
-
-        /* Team Page Specific Styles */
-        .team-hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/crowd.jpg');
-            background-size: cover;
-            background-position: center;
-            padding: 100px 0;
-            color: white;
-            text-align: center;
-        }
-        
-        .team-section {
-            padding: 80px 0;
-        }
-        
-        .team-intro {
-            max-width: 800px;
-            margin: 0 auto 50px;
-            text-align: center;
-        }
-        
-        .team-category {
-            margin-bottom: 60px;
-        }
-        
-        .team-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-            height: 100%;
-        }
-        
-        .team-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .team-img-container {
-            height: 280px;
-            overflow: hidden;
-        }
-        
-        .team-img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        
-        .team-card:hover .team-img-container img {
-            transform: scale(1.05);
-        }
-        
-        .team-info {
-            padding: 25px;
-        }
-        
-        .team-info h3 {
-            margin: 0 0 8px;
-            color: var(--primary);
-        }
-        
-        .team-position {
-            color: var(--secondary);
-            font-weight: 600;
-            margin: 0 0 12px;
-        }
-        
-        .team-bio {
-            color: #555;
-            line-height: 1.6;
-            margin: 0 0 15px;
-        }
-        
-        .team-cta {
-            background: var(--primary);
-            padding: 60px 0;
-            color: white;
-            text-align: center;
-        }
-
-        /* VRC UX refresh */
-        :root {
-            --metallic-gold: #C8AA2B;
-            --jet-black: #172629;
-            --white: #FEFEFE;
-            --light-blue: #A2C6CE;
-            --pacific-blue: #40B6CE;
-            --primary: var(--pacific-blue);
-            --secondary: var(--metallic-gold);
-            --accent: var(--light-blue);
-            --dark: var(--jet-black);
-            --light: #f6fbfc;
-            --dark-gray: #243538;
-            --light-gray: #e8f3f5;
-        }
-
-        body {
-            color: var(--jet-black);
-            padding-top: 62px;
-            background: var(--white);
-        }
-
-        .navbar {
-            background: rgba(23, 38, 41, 0.92);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(162, 198, 206, 0.16);
-            box-shadow: 0 10px 30px rgba(23, 38, 41, 0.12);
-            padding: 8px 0;
-        }
-
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1rem;
-            letter-spacing: -0.01em;
-            color: var(--white);
-        }
-
-        .navbar-brand img {
-            height: 32px !important;
-            transition: transform 0.3s ease;
-        }
-
-        .navbar-brand:hover,
-        .navbar-nav .nav-link:hover {
-            color: var(--metallic-gold);
-        }
-
-        .navbar-brand:hover img {
-            transform: scale(1.04);
-        }
-
-        .navbar-nav .nav-link {
-            color: rgba(254, 254, 254, 0.86);
-            font-size: 0.93rem;
-            font-weight: 600;
-            margin: 0 2px;
-            padding: 7px 10px;
-            border-radius: 999px;
-        }
-
-        .navbar-nav .nav-link:hover,
-        .navbar-nav .nav-link.active {
-            background: rgba(162, 198, 206, 0.1);
-        }
-
-        .btn {
-            background: var(--metallic-gold);
-            border-color: var(--metallic-gold);
-            border-radius: 999px;
-            color: var(--jet-black);
-            font-weight: 700;
-        }
-
-        .btn:hover {
-            background: var(--pacific-blue);
-            border-color: var(--pacific-blue);
-            color: var(--white);
-        }
-
-        .navbar .btn {
-            box-shadow: none;
-            font-size: 0.9rem;
-            padding: 7px 16px;
-        }
-
-        .eyebrow {
-            color: var(--pacific-blue);
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .team-hero {
-            background: linear-gradient(135deg, rgba(23, 38, 41, 0.88), rgba(23, 38, 41, 0.58)), url('images/crowd.jpg');
-            background-size: cover;
-            background-position: center;
-            padding: 120px 0 95px;
-        }
-
-        .section-title,
-        .team-info h3,
-        .team-category h2 {
-            color: var(--jet-black) !important;
-        }
-
-        .team-position {
-            color: var(--pacific-blue);
-        }
-
-        .team-card,
-        .team-story-card {
-            border: 1px solid rgba(162, 198, 206, 0.32);
-            border-radius: 24px;
-            box-shadow: 0 18px 45px rgba(23, 38, 41, 0.08);
-        }
-
-        .team-card {
-            overflow: hidden;
-        }
-
-        .team-story-card {
-            background: linear-gradient(180deg, #f6fbfc 0%, #ffffff 100%);
-            height: 100%;
-            padding: 26px;
-        }
-
-        .team-cta,
-        footer {
-            background: var(--jet-black) !important;
-        }
-
-        .hover-text-primary:hover {
-            color: var(--metallic-gold) !important;
-        }
-
-        /* Cohesive palette pass */
-        :root {
-            --surface: #f6fbfc;
-            --surface-strong: #eaf5f7;
-            --ink-muted: #5f7074;
-            --gold-soft: rgba(200, 170, 43, 0.14);
-            --blue-soft: rgba(162, 198, 206, 0.24);
-        }
-
-        section {
-            scroll-margin-top: 82px;
-        }
-
-        .team-section {
-            background: linear-gradient(180deg, var(--surface) 0%, var(--white) 34%);
-        }
-
-        .lead,
-        .team-intro,
-        .team-bio,
-        footer p,
-        footer .text-muted {
-            color: var(--ink-muted) !important;
-        }
-
-        footer p,
-        footer .text-muted {
-            color: rgba(254, 254, 254, 0.72) !important;
-        }
-
-        .section-title,
-        .team-info h3,
-        .team-category h2,
-        .team-story-card h3 {
-            color: var(--jet-black) !important;
-        }
-
-        .team-hero .eyebrow,
-        .team-cta .eyebrow {
-            color: var(--metallic-gold);
-        }
-
-        .team-card,
-        .team-story-card {
-            background: var(--white);
-            border: 1px solid rgba(162, 198, 206, 0.34);
-            box-shadow: 0 16px 38px rgba(23, 38, 41, 0.075);
-        }
-
-        .team-story-card {
-            background: linear-gradient(180deg, var(--white), var(--surface));
-        }
-
-        .team-position {
-            color: var(--pacific-blue);
-        }
-
-        .section-title:after {
-            background: var(--metallic-gold);
-            border-radius: 999px;
-            height: 3px;
-            width: 64px;
-        }
-
-        .btn,
-        .btn-primary {
-            background: var(--metallic-gold) !important;
-            border-color: var(--metallic-gold) !important;
-            color: var(--jet-black) !important;
-        }
-
-        .btn:hover,
-        .btn-primary:hover {
-            background: var(--pacific-blue) !important;
-            border-color: var(--pacific-blue) !important;
-            color: var(--white) !important;
-        }
-
-        .btn-outline-primary {
-            background: transparent !important;
-            border-color: var(--pacific-blue) !important;
-            color: var(--pacific-blue) !important;
-        }
-
-        .btn-outline-primary:hover {
-            background: var(--pacific-blue) !important;
-            color: var(--white) !important;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 992px) {
-            .team-img-container {
-                height: 250px;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .team-hero {
-                padding: 70px 0;
-            }
-            
-            .team-section {
-                padding: 60px 0;
-            }
-            
-            .team-img-container {
-                height: 220px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Team | Vijana Revival Catalysts</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://zeffy-scripts.s3.ca-central-1.amazonaws.com/embed-form-script.min.js"></script>
 </head>
-
 <body>
-<!-- Navigation -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-        <a class="navbar-brand" href="index.html#home-carousel">
-            <img src="images/logo.png" alt="Vijana Revival Catalysts Logo" class="d-inline-block align-top">
-            Vijana Revival Catalysts
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="index.html#story">Our Story</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#programs">Programs</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#impact">Impact</a></li>
-                <li class="nav-item"><a class="nav-link active" href="our-team.html">Team</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#get-involved">Get Involved</a></li>
-            </ul>
-            <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true"><button class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Support VRC</button></a>
-        </div>
+      <a class="navbar-brand" href="index.html#home">
+        <img src="images/logo.png" alt="Vijana Revival Catalysts Logo">
+        Vijana Revival Catalysts
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#story">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#mission">Mission</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#programs">Programs</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#impact">Impact</a></li>
+          <li class="nav-item"><a class="nav-link active" href="our-team.html">Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#get-involved">Get Involved</a></li>
+        </ul>
+        <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Support VRC</a>
+      </div>
     </div>
-</nav>
+  </nav>
 
-<!-- Team Hero Section -->
-<section class="team-hero">
+  <header class="hero subhero hero-team">
     <div class="container">
-        <p class="eyebrow mb-2">The People</p>
-        <h1 class="display-3 fw-bold mb-3">Meet the Faces Behind VRC</h1>
-        <p class="lead mb-4">Every person on this team carries the story forward through faith, service, mentorship, and deep commitment to young people.</p>
-        <a href="#team-list" class="btn btn-primary btn-lg">Explore Our Team</a>
+      <p class="eyebrow">The People</p>
+      <h1 class="display-3">Meet the faces behind VRC.</h1>
+      <p class="lead mt-4">Every person on this team carries the story forward through faith, service, mentorship, and a deep commitment to young people.</p>
     </div>
-</section>
+  </header>
 
-<!-- Team Introduction -->
-<section class="team-section" id="team-list">
+  <section class="section-pad bg-white">
     <div class="container">
-        <div class="team-intro">
-            <p class="eyebrow mb-2">The Hearts Behind Our Mission</p>
-            <h2 class="section-title mb-4">Leaders Who Know the Power of Belonging</h2>
-            <p class="lead">At Vijana Revival Catalysts (VRC), we believe in the power of youth-led leadership, faith-driven service, and community-rooted transformation. Behind every program, partnership, and life touched is a dedicated team of individuals who lead with compassion, creativity, and conviction.</p>
-            <p>Our team is made up of passionate young leaders, mentors, and change-makers, many of whom are refugees or come from under-resourced communities themselves. They bring lived experience, professional expertise, and spiritual depth to everything they do.</p>
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <p class="eyebrow">Why This Team Matters</p>
+          <h2 class="display-5">Leadership rooted in lived experience and long-term relationship.</h2>
+          <p class="lead">VRC is youth-led and community-rooted. The team does not lead from a distance; they mentor, listen, serve, and build alongside young people.</p>
         </div>
-
-        <div class="row g-4 mb-5">
+        <div class="col-lg-7">
+          <div class="row g-4">
             <div class="col-md-4">
-                <div class="team-story-card">
-                    <p class="eyebrow mb-2">Seen</p>
-                    <h3 class="h5">We lead with empathy.</h3>
-                    <p class="mb-0">The team listens first, honors each young person's story, and builds trust before building programs.</p>
-                </div>
+              <div class="story-card">
+                <p class="eyebrow">Seen</p>
+                <h3 class="h5">Empathy first.</h3>
+                <p class="mb-0">The team honors each young person's story before designing support.</p>
+              </div>
             </div>
             <div class="col-md-4">
-                <div class="team-story-card">
-                    <p class="eyebrow mb-2">Supported</p>
-                    <h3 class="h5">We mentor for the long term.</h3>
-                    <p class="mb-0">Youth are surrounded by people who help them heal, grow, practice skills, and discover purpose.</p>
-                </div>
+              <div class="story-card">
+                <p class="eyebrow">Supported</p>
+                <h3 class="h5">Mentorship that stays.</h3>
+                <p class="mb-0">Youth are surrounded by people who help them heal, grow, and practice leadership.</p>
+              </div>
             </div>
             <div class="col-md-4">
-                <div class="team-story-card">
-                    <p class="eyebrow mb-2">Sent</p>
-                    <h3 class="h5">We multiply leadership.</h3>
-                    <p class="mb-0">The goal is not dependency. Youth become mentors, builders, and catalysts in their communities.</p>
-                </div>
+              <div class="story-card">
+                <p class="eyebrow">Sent</p>
+                <h3 class="h5">Leadership multiplies.</h3>
+                <p class="mb-0">The goal is for youth to become mentors, builders, and catalysts for others.</p>
+              </div>
             </div>
+          </div>
         </div>
-
-        <!-- Global Team Section -->
-        <div class="team-category">
-            <h2 class="text-center mb-5" style="color: var(--primary);">Global Leadership Team</h2>
-            
-            <div class="row g-4">
-                <!-- Jerry Lukeka -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/jerry.png" alt="Jerry Lukeka">
-                        </div>
-                        <div class="team-info">
-                            <h3>Jerry Lukeka</h3>
-                            <p class="team-position">Founder & Executive Director</p>
-                            <p class="team-bio">Visionary leader with 16+ years in international development and nonprofit leadership, transforming personal experiences of displacement into a mission to uplift others.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#jerryModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Erica Telisnor -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/erica.jpg" alt="Erica Telisnor">
-                        </div>
-                        <div class="team-info">
-                            <h3>Erica Telisnor</h3>
-                            <p class="team-position">Managing Director, Development & Partnerships</p>
-                            <p class="team-bio">Dedicated youth advocate guiding students toward college and meaningful careers, with a deep commitment to fostering purpose, education, and opportunity.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#ericaModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Xynth Alinda -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/xynth.jpg" alt="Xynth Alinda">
-                        </div>
-                        <div class="team-info">
-                            <h3>Xynth Alinda</h3>
-                            <p class="team-position">Managing Director of Strategic Alignment & Marketing</p>
-                            <p class="team-bio">Mission-driven leader with over five years of experience in the nonprofit sector, specializing in strategic alignment, outreach development, and community engagement.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#xynthModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Uganda Team Section -->
-        <div class="team-category">
-            <h2 class="text-center mb-5" style="color: var(--primary);">Uganda Team</h2>
-            
-            <div class="row g-4">
-                <!-- Sifa Lukeka -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/sifa.JPG" alt="Sifa Lukeka">
-                        </div>
-                        <div class="team-info">
-                            <h3>Sifa Lukeka</h3>
-                            <p class="team-position">Uganda Director</p>
-                            <p class="team-bio">Seasoned social worker, community mobilizer, and entrepreneur who oversees all programming and operations in Uganda with reliability, resilience, and dedication.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#sifaModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Beatrice Ayero -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/beatrice.JPG" alt="Beatrice Ayero">
-                        </div>
-                        <div class="team-info">
-                            <h3>Beatrice Ayero</h3>
-                            <p class="team-position">Director, Msika Kipaji Program</p>
-                            <p class="team-bio">Passionate mentor and creative artisan dedicated to equipping young women with practical skills, confidence, and purpose through vocational training.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#beatriceModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Cedrick Mulokwa -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/logo.png" alt="Cedrick Mulokwa">
-                        </div>
-                        <div class="team-info">
-                            <h3>Cedrick Mulokwa</h3>
-                            <p class="team-position">Program Manager</p>
-                            <p class="team-bio">Rising leader and one of the founding youth behind VRC who now oversees the full scope of dynamic programming with a heart for God and youth in his community.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#cedrickModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Additional Uganda Team Members -->
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/Joan 2.JPG" alt="Kanga Joan Christine">
-                        </div>
-                        <div class="team-info">
-                            <h3>Kanga Joan Christine</h3>
-                            <p class="team-position">Msika Kipaji Partnership Manager</p>
-                            <p class="team-bio">Dedicated leader and mentor driven by the vision of raising a generation of responsible, respectful, and purpose-driven young people.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#joanModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/abednego.JPG" alt="Abedi Muderwa">
-                        </div>
-                        <div class="team-info">
-                            <h3>Abedi Muderwa</h3>
-                            <p class="team-position">Voice of Revival Movement Hub Coordinator</p>
-                            <p class="team-bio">Talented vocalist and passionate leader who plays a central role in shaping the spiritual heartbeat of the organization through music, worship, and creative expression.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#abediModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/Chris.JPG" alt="Bertin Munguiko Chriss Oswald">
-                        </div>
-                        <div class="team-info">
-                            <h3>Bertin Munguiko Chriss Oswald</h3>
-                            <p class="team-position">Music Hub Coordinator</p>
-                            <p class="team-bio">Multi-gifted leader, worship enthusiast, and one of the original founding youth of VRC who uses music as a powerful tool for healing, expression, and transformation.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bertinModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/kevin.JPG" alt="Kevin Kalume">
-                        </div>
-                        <div class="team-info">
-                            <h3>Kevin Kalume</h3>
-                            <p class="team-position">Monitoring & Evaluation Coordinator</p>
-                            <p class="team-bio">Passionate youth advocate committed to impact-driven work, ensuring that every initiative is meaningful, effective, and centered on the voices of those we serve.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#kevinModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-6 col-lg-4">
-                    <div class="team-card">
-                        <div class="team-img-container">
-                            <img src="images/team/Dan.JPG" alt="Dan Malu">
-                        </div>
-                        <div class="team-info">
-                            <h3>Dan Malu</h3>
-                            <p class="team-position">Marketing Coordinator</p>
-                            <p class="team-bio">Creative force behind the lens at VRC, with a gift for capturing stories and crafting content that inspires, bringing the VRC mission to life online and in every space.</p>
-                            <a href="#" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#danModal">Read Full Bio</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- Join Our Team CTA -->
-<section class="team-cta">
+  <section class="section-pad section-soft">
     <div class="container">
-        <h2 class="mb-4">Join Our Team of Changemakers</h2>
-        <p class="lead mb-4">Are you passionate about youth empowerment, faith-driven leadership, and creating meaningful change in under-resourced communities?</p>
-        <p class="mb-4">We are seeking dedicated, visionary, and values-driven individuals to join our Board of Directors and Global Team.</p>
-        
-        <div class="row g-4 mb-5">
-            <div class="col-md-6">
-                <div class="card h-100">
-                    <div class="card-body text-center p-4">
-                        <h4 class="card-title mb-3">Board Members</h4>
-                        <p class="card-text">We seek leaders who can offer strategic guidance, governance, fundraising support, and advocacy.</p>
-                        <p><strong>Time Commitment:</strong> 2-4 hours/month</p>
-                        <a href="https://forms.gle/YAMsvbDDyff3F6Au9" class="btn btn-primary">Apply Now</a>
-                    </div>
-                </div>
+      <div class="text-center mx-auto mb-5 measure">
+        <p class="eyebrow">Global Leadership Team</p>
+        <h2 class="display-5">The hearts behind the mission.</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="profile-card">
+            <img src="images/posing-group.JPG" alt="VRC team and youth community">
+            <div class="content">
+              <h3>Jerry Lukeka</h3>
+              <p class="role">Founder & Executive Director</p>
+              <p>Visionary leader transforming personal experiences of displacement into a mission to uplift young people through faith, opportunity, and service.</p>
             </div>
-            <div class="col-md-6">
-                <div class="card h-100">
-                    <div class="card-body text-center p-4">
-                        <h4 class="card-title mb-3">Global Team Members</h4>
-                        <p class="card-text">Our international team works hand in hand with local leadership to ensure we have resources to advance our mission.</p>
-                        <p><strong>Time Commitment:</strong> 3-6 hours/month</p>
-                        <a href="https://forms.gle/YAMsvbDDyff3F6Au9" class="btn btn-primary">Apply Now</a>
-                    </div>
-                </div>
-            </div>
+          </article>
         </div>
-        
-        <a href="https://forms.gle/YAMsvbDDyff3F6Au9" class="btn btn-light btn-lg">View Open Positions</a>
-    </div>
-</section>
-
-<!-- Team Member Modals -->
-<!-- Jerry Modal -->
-<div class="modal fade" id="jerryModal" tabindex="-1" aria-labelledby="jerryModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="jerryModalLabel">Jerry Lukeka - Full Bio</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="col-md-6 col-lg-4">
+          <article class="profile-card">
+            <img src="images/group.jpg" alt="VRC community group">
+            <div class="content">
+              <h3>Erica Telisnor</h3>
+              <p class="role">Managing Director, Development & Partnerships</p>
+              <p>Dedicated youth advocate helping students move toward education, purpose, and meaningful careers.</p>
             </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-md-4">
-                        <img src="images/logo.png" alt="Jerry Lukeka" class="img-fluid rounded">
-                    </div>
-                    <div class="col-md-8">
-                        <h3>Jerry Lukeka</h3>
-                        <p class="text-muted">Founder & Executive Director</p>
-                        <p>Jerry Lukeka is a visionary nonprofit leader, father, husband, youth mentor, and the Founder and Executive Director at the VRC.</p>
-                        <p>Born in the Democratic Republic of Congo, Jerry experienced firsthand the trials of displacement after fleeing conflict with his family. Resettling in Uganda and later the United States as a refugee, Jerry transformed his own experiences of hardship into a powerful mission to uplift others.</p>
-                        <p>Jerry brings over 16 years of experience in international development and nonprofit leadership, with a career that spans grassroots program implementation, operations management, and cross-cultural capacity building.</p>
-                        <p>As Executive Director of VRC, Jerry leads with empathy, integrity, and a deep belief in the God-given potential of every young person.</p>
-                        <blockquote class="blockquote mt-3">
-                            <p>"I started VRC with a simple hope, to show young people that they are seen, valued, and called to lead. Today, I am honored to walk alongside them as they discover their purpose and unleash their potential to change the world."</p>
-                        </blockquote>
-                    </div>
-                </div>
-            </div>
+          </article>
         </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="profile-card">
+            <img src="images/group2.JPG" alt="VRC youth group">
+            <div class="content">
+              <h3>Xynth Alinda</h3>
+              <p class="role">Strategic Alignment & Marketing</p>
+              <p>Mission-driven leader focused on outreach, storytelling, strategic alignment, and community engagement.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
-</div>
+  </section>
 
-<!-- Footer -->
-<footer class="bg-black text-white pt-5 pb-4">
+  <section class="section-pad bg-white">
     <div class="container">
-        <div class="row g-5">
-            <div class="col-lg-4">
-                <h4 class="text-uppercase fw-bold mb-4">Vijana Revival Catalysts</h4>
-                <p class="text-muted">Empowering youth to become resilient, purpose-driven leaders equipped to bring lasting change to their communities.</p>
-                <div class="social-icons mt-4">
-                    <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-5"></i></a>
-                    <a href="#" class="text-white me-3"><i class="bi bi-instagram fs-5"></i></a>
-                    <a href="#" class="text-white me-3"><i class="bi bi-twitter fs-5"></i></a>
-                    <a href="#" class="text-white me-3"><i class="bi bi-linkedin fs-5"></i></a>
-                    <a href="#" class="text-white"><i class="bi bi-youtube fs-5"></i></a>
-                </div>
+      <div class="text-center mx-auto mb-5 measure">
+        <p class="eyebrow">Uganda Team</p>
+        <h2 class="display-5">Local leaders driving local impact.</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <article class="profile-card">
+            <img src="images/women-gather.JPG" alt="VRC women leaders and participants">
+            <div class="content">
+              <h3 class="h5">Sifa Lukeka</h3>
+              <p class="role">Uganda Director</p>
+              <p>Seasoned social worker and community mobilizer overseeing programming and operations in Uganda.</p>
             </div>
-            
-            <div class="col-lg-4">
-                <h4 class="text-uppercase fw-bold mb-4">Quick Links</h4>
-                <ul class="list-unstyled">
-                    <li class="mb-2"><a href="index.html#story" class="text-white text-decoration-none hover-text-primary">Our Story</a></li>
-                    <li class="mb-2"><a href="index.html#programs" class="text-white text-decoration-none hover-text-primary">Programs</a></li>
-                    <li class="mb-2"><a href="index.html#impact" class="text-white text-decoration-none hover-text-primary">Impact</a></li>
-                    <li class="mb-2"><a href="our-team.html" class="text-white text-decoration-none hover-text-primary">Our Team</a></li>
-                    <li class="mb-2"><a href="https://www.zeffy.com/en-US/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="text-white text-decoration-none hover-text-primary">Donate</a></li>
-                    <li class="mb-2"><a href="index.html#get-involved" class="text-white text-decoration-none hover-text-primary">Get Involved</a></li>
-                </ul>
-            </div>
-            
-            <div class="col-lg-4">
-                <h4 class="text-uppercase fw-bold mb-4">Organization Documents</h4>
-                <ul class="list-unstyled">
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">IRS Determination Letter</a></li>
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">Certificate of Good Standing</a></li>
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">Uganda Registration Certificate</a></li>
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">Form 990</a></li>
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">Annual Reports</a></li>
-                </ul>
-            </div>
+          </article>
         </div>
-        
-        <hr class="my-4 bg-secondary opacity-50">
-        
-        <div class="copyright text-center text-muted pt-3">
-            <p class="small">USA 501(c)(3) non-profit IRS Tax ID / EIN: 33-2784466 | Uganda Registered NGO: 80034234551727</p>
-            <p class="small">&copy; 2026 Vijana Revival Catalysts, All Rights Reserved</p>
+        <div class="col-md-6 col-lg-3">
+          <article class="profile-card">
+            <img src="images/women-gather.JPG" alt="VRC girls empowerment gathering">
+            <div class="content">
+              <h3 class="h5">Beatrice Ayero</h3>
+              <p class="role">Director, Msika Kipaji</p>
+              <p>Creative mentor equipping young women with practical skills, confidence, and purpose.</p>
+            </div>
+          </article>
         </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="profile-card">
+            <img src="images/posing-group.JPG" alt="VRC community leaders">
+            <div class="content">
+              <h3 class="h5">Kanga Joan Christine</h3>
+              <p class="role">Partnership Manager</p>
+              <p>Dedicated mentor helping raise responsible, respectful, purpose-driven young people.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <article class="profile-card">
+            <img src="images/Cedric 4.JPG" alt="Cedrick Mulokwa">
+            <div class="content">
+              <h3 class="h5">Cedrick Mulokwa</h3>
+              <p class="role">Program Manager</p>
+              <p>Rising leader helping oversee dynamic youth programming with faith and commitment.</p>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
-</footer>
+  </section>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Initialize Zeffy donation forms
-    document.addEventListener('DOMContentLoaded', function() {
-        // Initialize all Zeffy forms
-        const donateButtons = document.querySelectorAll('[data-zeffy-form]');
-        donateButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                const formUrl = this.getAttribute('data-zeffy-form');
-                Zeffy.openForm({ formUrl });
-            });
-        });
-        
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 62,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    });
-</script>
+  <section class="section-pad section-dark">
+    <div class="container text-center measure-lg">
+      <p class="eyebrow">Belonging Changes Everything</p>
+      <h2 class="display-5">Join the movement behind the next generation of leaders.</h2>
+      <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+        <a href="index.html#get-involved" class="btn btn-primary btn-lg">Get Involved</a>
+        <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="btn btn-outline-light btn-lg">Support VRC</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer section-pad">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <h2 class="h4 text-white">Vijana Revival Catalysts</h2>
+          <p>A community of young leaders growing in faith, purpose, and connection in Uganda, the United States, and beyond.</p>
+        </div>
+        <div class="col-lg-3">
+          <h3 class="h6 text-white">Explore</h3>
+          <ul class="list-unstyled">
+            <li><a href="index.html#story" class="text-decoration-none">Our Story</a></li>
+            <li><a href="index.html#programs" class="text-decoration-none">Programs</a></li>
+            <li><a href="index.html#impact" class="text-decoration-none">Impact</a></li>
+            <li><a href="our-team.html" class="text-decoration-none">Team</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h3 class="h6 text-white">Transparency</h3>
+          <p>USA 501(c)(3) nonprofit. EIN: 33-2784466<br>Uganda NGO Reg: 80034234551727</p>
+        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="small mb-0">&copy; 2026 Vijana Revival Catalysts. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

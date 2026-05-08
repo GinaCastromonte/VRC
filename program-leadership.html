@@ -1,999 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Leadership Academy - Vijana Revival Catalysts</title>
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
-    <script src="https://zeffy-scripts.s3.ca-central-1.amazonaws.com/embed-form-script.min.js"></script>
-    
-    <style>
-        :root {
-            --metallic-gold: #C8AA2B;
-            --jet-black: #172629;
-            --white: #FEFEFE;
-            --light-blue: #A2C6CE;
-            --pacific-blue: #40B6CE;
-            --primary: var(--pacific-blue);
-            --secondary: var(--metallic-gold);
-            --accent: var(--light-blue);
-            --dark: var(--jet-black);
-            --light: #f6fbfc;
-            --dark-gray: #243538;
-            --light-gray: #e8f3f5;
-        }
-        
-        body {
-            font-family: 'Poppins', sans-serif;
-            color: #333;
-            overflow-x: hidden;
-            padding-top: 70px;
-        }
-        
-        h1, h2, h3, h4, h5, .display-1, .display-2, .display-3 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
-        }
-        
-        /* Navigation */
-        .navbar {
-            background: rgba(27, 11, 11, 0.95);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            padding: 15px 0;
-        }
-        
-        .btn {
-            background: rgba(255, 132, 0, 0.95);
-        }
-
-        .btn:hover {
-            background: rgba(255, 188, 2, 0.95);
-        }
-        
-        .navbar-brand {
-            font-weight: 800;
-            color: var(--light-gray);
-        }
-
-        .navbar-brand:hover {
-            color: var(--metallic-gold);
-        }
-        
-        .navbar-nav .nav-link {
-            font-weight: 500;
-            padding: 8px 15px;
-            border-radius: 4px;
-            margin: 0 5px;
-            transition: all 0.3s;
-            color: var(--light-gray);
-        }
-        
-        .navbar-nav .nav-link:hover {
-            color: var(--metallic-gold);
-        }
-
-        /* White navbar toggler for mobile */
-        .navbar-toggler {
-            border-color: rgba(255,255,255,0.5);
-        }
-        
-        .navbar-toggler-icon {
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-        }
-
-        /* Program Page Specific Styles */
-        .program-hero {
-            height: 70vh;
-            position: relative;
-            margin-bottom: 50px;
-        }
-        
-        .program-hero-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        
-        .program-hero-content {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
-            color: white;
-            padding: 40px;
-        }
-        
-        .program-title {
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
-        }
-        
-        .program-subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 20px;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
-        }
-        
-        .program-content {
-            padding: 50px 0;
-        }
-        
-        .program-section {
-            margin-bottom: 60px;
-        }
-        
-        .impact-stats {
-            background-color: var(--primary);
-            color: white;
-            padding: 60px 0;
-            text-align: center;
-        }
-        
-        .stat-number {
-            font-size: 3rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-        
-        .stat-label {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
-        
-        .program-feature {
-            margin-bottom: 30px;
-        }
-        
-        .program-feature-icon {
-            font-size: 2.5rem;
-            color: var(--secondary);
-            margin-bottom: 15px;
-        }
-        
-        .program-gallery {
-            padding: 60px 0;
-            background-color: #f8f9fa;
-        }
-        
-        .gallery-image {
-            border-radius: 8px;
-            overflow: hidden;
-            margin-bottom: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-        
-        .gallery-image img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-        
-        .gallery-image:hover img {
-            transform: scale(1.05);
-        }
-        
-        .programs-nav {
-            background-color: var(--light);
-            padding: 20px 0;
-            position: sticky;
-            top: 70px;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-        
-        .program-link {
-            padding: 10px 20px;
-            border-radius: 30px;
-            font-weight: 600;
-            color: var(--dark);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-        
-        .program-link:hover, .program-link.active {
-            background-color: var(--primary);
-            color: white;
-        }
-
-        /* VRC UX refresh */
-        :root {
-            --metallic-gold: #C8AA2B;
-            --jet-black: #172629;
-            --white: #FEFEFE;
-            --light-blue: #A2C6CE;
-            --pacific-blue: #40B6CE;
-            --primary: var(--pacific-blue);
-            --secondary: var(--metallic-gold);
-            --accent: var(--light-blue);
-            --dark: var(--jet-black);
-            --light: #f6fbfc;
-            --dark-gray: #243538;
-            --light-gray: #e8f3f5;
-        }
-
-        body {
-            color: var(--jet-black);
-            padding-top: 62px;
-            background: var(--white);
-        }
-
-        .navbar {
-            background: rgba(23, 38, 41, 0.92);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(162, 198, 206, 0.16);
-            box-shadow: 0 10px 30px rgba(23, 38, 41, 0.12);
-            padding: 8px 0;
-        }
-
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 1rem;
-            letter-spacing: -0.01em;
-            color: var(--white);
-        }
-
-        .navbar-brand img {
-            height: 32px !important;
-            transition: transform 0.3s ease;
-        }
-
-        .navbar-brand:hover,
-        .navbar-nav .nav-link:hover {
-            color: var(--metallic-gold);
-        }
-
-        .navbar-brand:hover img {
-            transform: scale(1.04);
-        }
-
-        .navbar-nav .nav-link {
-            color: rgba(254, 254, 254, 0.86);
-            font-size: 0.93rem;
-            font-weight: 600;
-            margin: 0 2px;
-            padding: 7px 10px;
-            border-radius: 999px;
-        }
-
-        .navbar-nav .nav-link:hover,
-        .navbar-nav .nav-link.active {
-            background: rgba(162, 198, 206, 0.1);
-        }
-
-        .btn {
-            background: var(--metallic-gold);
-            border-color: var(--metallic-gold);
-            border-radius: 999px;
-            color: var(--jet-black);
-            font-weight: 700;
-        }
-
-        .btn:hover {
-            background: var(--pacific-blue);
-            border-color: var(--pacific-blue);
-            color: var(--white);
-        }
-
-        .navbar .btn {
-            box-shadow: none;
-            font-size: 0.9rem;
-            padding: 7px 16px;
-        }
-
-        .eyebrow {
-            color: var(--pacific-blue);
-            font-weight: 800;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .program-hero {
-            height: 62vh;
-            margin-bottom: 0;
-        }
-
-        .program-hero-content {
-            background: linear-gradient(135deg, rgba(23, 38, 41, 0.88), rgba(23, 38, 41, 0.42));
-            padding: clamp(2rem, 5vw, 4rem);
-        }
-
-        .program-title {
-            letter-spacing: -0.03em;
-            text-shadow: none;
-        }
-
-        .program-subtitle {
-            color: rgba(254, 254, 254, 0.9);
-            text-shadow: none;
-        }
-
-        .programs-nav {
-            background: rgba(254, 254, 254, 0.94);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(162, 198, 206, 0.28);
-            box-shadow: 0 10px 30px rgba(23, 38, 41, 0.08);
-            padding: 14px 0;
-            top: 62px;
-        }
-
-        .program-link {
-            color: var(--jet-black);
-            padding: 9px 16px;
-        }
-
-        .program-link:hover,
-        .program-link.active {
-            background: var(--jet-black);
-            color: var(--white);
-        }
-
-        .program-section {
-            margin-bottom: 70px;
-        }
-
-        .program-content {
-            background: linear-gradient(180deg, #f6fbfc 0%, #ffffff 28%);
-        }
-
-        .card,
-        .gallery-image {
-            border: 1px solid rgba(162, 198, 206, 0.32);
-            border-radius: 24px;
-            box-shadow: 0 18px 45px rgba(23, 38, 41, 0.08);
-            overflow: hidden;
-        }
-
-        .impact-stats,
-        footer {
-            background: var(--jet-black) !important;
-        }
-
-        .program-feature-icon,
-        .text-primary {
-            color: var(--pacific-blue) !important;
-        }
-
-        .bg-primary {
-            background-color: var(--jet-black) !important;
-        }
-
-        .bg-warning {
-            background-color: var(--metallic-gold) !important;
-        }
-
-        .hover-text-primary:hover {
-            color: var(--metallic-gold) !important;
-        }
-
-        /* Cohesive palette pass */
-        :root {
-            --surface: #f6fbfc;
-            --surface-strong: #eaf5f7;
-            --ink-muted: #5f7074;
-            --gold-soft: rgba(200, 170, 43, 0.14);
-            --blue-soft: rgba(162, 198, 206, 0.24);
-        }
-
-        section {
-            scroll-margin-top: 104px;
-        }
-
-        .program-content,
-        .program-gallery {
-            background: linear-gradient(180deg, var(--surface) 0%, var(--white) 34%) !important;
-        }
-
-        .lead,
-        .program-subtitle + p,
-        footer p,
-        footer .text-muted {
-            color: var(--ink-muted) !important;
-        }
-
-        .program-hero .program-subtitle,
-        footer p,
-        footer .text-muted {
-            color: rgba(254, 254, 254, 0.72) !important;
-        }
-
-        h2,
-        h3,
-        h4,
-        .card h5 {
-            color: var(--jet-black);
-        }
-
-        .program-hero .eyebrow,
-        .impact-stats .eyebrow {
-            color: var(--metallic-gold);
-        }
-
-        .program-link {
-            background: var(--white);
-            border: 1px solid rgba(162, 198, 206, 0.38);
-        }
-
-        .program-link:hover,
-        .program-link.active {
-            background: var(--pacific-blue);
-            border-color: var(--pacific-blue);
-            color: var(--white);
-        }
-
-        .program-feature,
-        .card,
-        .gallery-image {
-            background: var(--white);
-            border: 1px solid rgba(162, 198, 206, 0.34);
-            border-radius: 24px;
-            box-shadow: 0 16px 38px rgba(23, 38, 41, 0.075);
-        }
-
-        .program-feature {
-            height: 100%;
-            padding: 28px;
-        }
-
-        .program-feature-icon {
-            color: var(--pacific-blue) !important;
-        }
-
-        .impact-stats {
-            border-radius: 28px;
-            margin: 0 0 70px;
-        }
-
-        .stat-number {
-            color: var(--metallic-gold);
-        }
-
-        .stat-label {
-            color: rgba(254, 254, 254, 0.76);
-        }
-
-        .progress {
-            background: var(--surface-strong);
-        }
-
-        .progress-bar {
-            background-color: var(--pacific-blue) !important;
-        }
-
-        .btn,
-        .btn-primary {
-            background: var(--metallic-gold) !important;
-            border-color: var(--metallic-gold) !important;
-            color: var(--jet-black) !important;
-        }
-
-        .btn:hover,
-        .btn-primary:hover {
-            background: var(--pacific-blue) !important;
-            border-color: var(--pacific-blue) !important;
-            color: var(--white) !important;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 992px) {
-            .program-title {
-                font-size: 2.8rem;
-            }
-            
-            .program-subtitle {
-                font-size: 1.3rem;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .program-hero {
-                height: 50vh;
-            }
-            
-            .program-title {
-                font-size: 2.2rem;
-            }
-            
-            .program-subtitle {
-                font-size: 1.1rem;
-            }
-            
-            .program-hero-content {
-                padding: 20px;
-            }
-            
-            .stat-number {
-                font-size: 2.5rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leadership Academy | Vijana Revival Catalysts</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://zeffy-scripts.s3.ca-central-1.amazonaws.com/embed-form-script.min.js"></script>
 </head>
-
 <body>
-<!-- Navigation -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
     <div class="container">
-        <a class="navbar-brand" href="index.html#home-carousel">
-            <img src="images/logo.png" alt="Vijana Revival Catalysts Logo" class="d-inline-block align-top">
-            Vijana Revival Catalysts
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNav">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="index.html#story">Our Story</a></li>
-                <li class="nav-item"><a class="nav-link active" href="index.html#programs">Programs</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#impact">Impact</a></li>
-                <li class="nav-item"><a class="nav-link" href="our-team.html">Team</a></li>
-                <li class="nav-item"><a class="nav-link" href="index.html#get-involved">Get Involved</a></li>
+      <a class="navbar-brand" href="index.html#home">
+        <img src="images/logo.png" alt="Vijana Revival Catalysts Logo">
+        Vijana Revival Catalysts
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#story">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#mission">Mission</a></li>
+          <li class="nav-item"><a class="nav-link active" href="index.html#programs">Programs</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#impact">Impact</a></li>
+          <li class="nav-item"><a class="nav-link" href="our-team.html">Team</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#get-involved">Get Involved</a></li>
+        </ul>
+        <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Support VRC</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="program-nav py-3">
+    <div class="container d-flex flex-wrap justify-content-center gap-3">
+      <a href="index.html#programs">All Programs</a>
+      <a href="programs.html">Msika Kipaji</a>
+      <a href="program-leadership.html" class="active">Leadership Academy</a>
+      <a href="index.html#get-involved">Get Involved</a>
+    </div>
+  </div>
+
+  <header class="hero subhero hero-leadership">
+    <div class="container">
+      <p class="eyebrow">Leadership & Transformation Hub</p>
+      <h1 class="display-3">Leadership Academy</h1>
+      <p class="lead mt-4">Developing purpose-driven leaders rooted in empathy, service, faith, and community impact.</p>
+      <a href="#journey" class="btn btn-primary btn-lg mt-4">Follow the Journey</a>
+    </div>
+  </header>
+
+  <section id="journey" class="section-pad bg-white">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <p class="eyebrow">From Purpose to Service</p>
+          <h2 class="display-5">Leadership is not a title. It is service practiced in community.</h2>
+        </div>
+        <div class="col-lg-7">
+          <p class="lead">The Leadership Academy equips young people with the character, confidence, and practical skills to lead positive change. The program helps youth discover purpose, practice public voice, build discipline, and serve others.</p>
+          <p>Through interactive sessions, mentorship, personal development, and community projects, participants learn that leadership begins with faith, empathy, integrity, and responsibility.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad section-soft">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-md-4">
+          <div class="stat-card">
+            <strong>70+</strong>
+            <span>Youth trained annually</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <strong>450</strong>
+            <span>Three-year training target</span>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <strong>80%</strong>
+            <span>Target leading projects</span>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4 pathway">
+        <div class="col-lg-3 col-md-6">
+          <div class="story-card pathway-step">
+            <div>
+              <h3 class="h5">Purpose</h3>
+              <p>Identity, faith, values, and life planning.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="story-card pathway-step">
+            <div>
+              <h3 class="h5">Character</h3>
+              <p>Resilience, discipline, empathy, and service.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="story-card pathway-step">
+            <div>
+              <h3 class="h5">Practice</h3>
+              <p>Public speaking, peer mentorship, and group leadership.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="story-card pathway-step">
+            <div>
+              <h3 class="h5">Multiplication</h3>
+              <p>Youth-led initiatives that serve schools and communities.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad bg-white">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <p class="eyebrow">What Participants Practice</p>
+          <h2 class="display-5">A leadership formation journey for the whole person.</h2>
+        </div>
+        <div class="col-lg-7">
+          <div class="card-editorial">
+            <ul class="feature-list">
+              <li>Weekly leadership and personal development sessions</li>
+              <li>Public speaking and storytelling practice</li>
+              <li>Goal setting, reflection, and accountability</li>
+              <li>Community leadership projects</li>
+              <li>Peer mentorship and servant leadership</li>
+              <li>Faith-rooted character formation and purpose discovery</li>
             </ul>
-            <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true"><button class="btn btn-primary ms-lg-3 mt-3 mt-lg-0">Support VRC</button></a>
+          </div>
         </div>
+      </div>
     </div>
-</nav>
+  </section>
 
-<!-- Programs Navigation -->
-<div class="programs-nav">
+  <section class="section-pad section-dark">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-            <a href="index.html#programs" class="program-link">All Programs</a>
-            <a href="programs.html" class="program-link">Msika Kipaji</a>
-            <a href="program-leadership.html" class="program-link active">Leadership Academy</a>
-            <a href="index.html#get-involved" class="program-link">Get Involved</a>
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-7">
+          <p class="eyebrow">Invest in Leaders</p>
+          <h2 class="display-5">Help young people become catalysts for their communities.</h2>
+          <p class="lead muted">Your support fuels mentorship, leadership training, service projects, and long-term discipleship.</p>
         </div>
-    </div>
-</div>
-
-<!-- Program Hero Section -->
-<section class="program-hero">
-    <img src="images/img (40).jpg" alt="Leadership Academy - Empowering Purpose-Driven Leaders" class="program-hero-image">
-    <div class="program-hero-content">
-        <div class="container">
-            <p class="eyebrow mb-2">Leadership & Transformation Hub</p>
-            <h1 class="program-title">Leadership Academy</h1>
-            <p class="program-subtitle">Developing purpose-driven leaders rooted in empathy, service, faith, and community impact.</p>
-            <a href="#program-story" class="btn btn-primary btn-lg mt-3">Follow the Journey</a>
+        <div class="col-lg-5">
+          <div class="card-editorial">
+            <ul class="feature-list">
+              <li><strong>$25</strong> monthly mentorship support</li>
+              <li><strong>$100</strong> leadership development support</li>
+              <li><strong>$500/year</strong> education and mentorship pathway</li>
+            </ul>
+            <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="btn btn-primary w-100 mt-4">Donate Now</a>
+          </div>
         </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- Program Content -->
-<section class="program-content">
+  <footer class="footer section-pad">
     <div class="container">
-        <!-- Introduction -->
-        <div class="program-section" id="program-story">
-            <div class="row">
-                <div class="col-lg-8 mx-auto">
-                    <p class="eyebrow text-center mb-2">From Purpose to Service</p>
-                    <h2 class="text-center mb-4">Developing the Next Generation of Transformational Leaders</h2>
-                    <p class="lead text-center">Our Leadership Academy is a comprehensive 10-week program designed to equip young people with the character, competence, and courage to lead positive change in their communities.</p>
-                    
-                    <p>In a world facing complex challenges, we believe that transformative leadership is not about position or power, but about service, integrity, and positive influence. Our academy focuses on developing the whole person—character, skills, vision, and faith—to create leaders who can address real-world problems with wisdom and compassion.</p>
-                    
-                    <p>Through experiential learning, mentorship, and practical application, we help youth discover their unique leadership style and purpose while developing the skills needed to make a meaningful impact.</p>
-                </div>
-            </div>
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <h2 class="h4 text-white">Vijana Revival Catalysts</h2>
+          <p>A community of young leaders growing in faith, purpose, and connection in Uganda, the United States, and beyond.</p>
         </div>
-        
-        <!-- Impact Stats -->
-        <div class="impact-stats">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-3 col-6 mb-4 mb-md-0">
-                        <div class="stat-number">70+</div>
-                        <div class="stat-label">Youth Graduate Annually</div>
-                    </div>
-                    <div class="col-md-3 col-6 mb-4 mb-md-0">
-                        <div class="stat-number">10</div>
-                        <div class="stat-label">Week Program Duration</div>
-                    </div>
-                    <div class="col-md-3 col-6">
-                        <div class="stat-number">85%</div>
-                        <div class="stat-label">Community Project Success</div>
-                    </div>
-                    <div class="col-md-3 col-6">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">Faith-Based Foundation</div>
-                    </div>
-                </div>
-            </div>
+        <div class="col-lg-3">
+          <h3 class="h6 text-white">Explore</h3>
+          <ul class="list-unstyled">
+            <li><a href="index.html#story" class="text-decoration-none">Our Story</a></li>
+            <li><a href="index.html#programs" class="text-decoration-none">Programs</a></li>
+            <li><a href="index.html#impact" class="text-decoration-none">Impact</a></li>
+            <li><a href="our-team.html" class="text-decoration-none">Team</a></li>
+          </ul>
         </div>
-        
-        <!-- Program Components -->
-        <div class="program-section">
-            <h2 class="text-center mb-5">Program Components</h2>
-            
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="program-feature">
-                        <div class="program-feature-icon">
-                            <i class="bi bi-person-badge"></i>
-                        </div>
-                        <h3>Core Leadership Curriculum</h3>
-                        <p>Our comprehensive curriculum covers essential leadership principles and practices through interactive sessions and workshops.</p>
-                        <ul>
-                            <li>Self-awareness and personal leadership development</li>
-                            <li>Communication and public speaking skills</li>
-                            <li>Team building and collaboration strategies</li>
-                            <li>Conflict resolution and negotiation techniques</li>
-                            <li>Problem-solving and critical thinking skills</li>
-                            <li>Time management and organizational skills</li>
-                            <li>Integration of The 7 Habits of Highly Effective People</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6">
-                    <div class="program-feature">
-                        <div class="program-feature-icon">
-                            <i class="bi bi-heart-fill"></i>
-                        </div>
-                        <h3>Character & Values Formation</h3>
-                        <p>We believe that true leadership begins with character, so we focus on developing integrity, empathy, and ethical decision-making.</p>
-                        <ul>
-                            <li>Values clarification and personal ethics development</li>
-                            <li>Emotional intelligence and self-regulation</li>
-                            <li>Servant leadership principles and practices</li>
-                            <li>Resilience and perseverance training</li>
-                            <li>Accountability systems and personal responsibility</li>
-                            <li>Faith integration and spiritual formation</li>
-                            <li>Moral courage and ethical decision-making</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6">
-                    <div class="program-feature">
-                        <div class="program-feature-icon">
-                            <i class="bi bi-gear-fill"></i>
-                        </div>
-                        <h3>Practical Application</h3>
-                        <p>Leadership is learned by doing, so we provide numerous opportunities for hands-on practice and real-world application.</p>
-                        <ul>
-                            <li>Community-based service projects</li>
-                            <li>Leadership simulations and role-playing exercises</li>
-                            <li>Peer teaching and facilitation opportunities</li>
-                            <li>Event planning and execution experiences</li>
-                            <li>Mentorship of younger participants</li>
-                            <li>Public presentation and speaking opportunities</li>
-                            <li>Project management and implementation</li>
-                        </ul>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6">
-                    <div class="program-feature">
-                        <div class="program-feature-icon">
-                            <i class="bi bi-people-fill"></i>
-                        </div>
-                        <h3>Mentorship & Coaching</h3>
-                        <p>Each participant receives personalized guidance and support from experienced leaders and mentors.</p>
-                        <ul>
-                            <li>One-on-one leadership coaching sessions</li>
-                            <li>Small group mentorship circles</li>
-                            <li>Guest speakers from various leadership fields</li>
-                            <li>Networking opportunities with community leaders</li>
-                            <li>Career guidance and professional development</li>
-                            <li>Ongoing support after program completion</li>
-                            <li>Alumni network and continued development</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
+        <div class="col-lg-4">
+          <h3 class="h6 text-white">Transparency</h3>
+          <p>USA 501(c)(3) nonprofit. EIN: 33-2784466<br>Uganda NGO Reg: 80034234551727</p>
         </div>
-        
-        <!-- Program Approach -->
-        <div class="program-section">
-            <h2 class="text-center mb-5">Our Leadership Development Approach</h2>
-            
-            <div class="row">
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="program-feature-icon">
-                                <i class="bi bi-person-check"></i>
-                            </div>
-                            <h4>Character First</h4>
-                            <p>We believe leadership starts with integrity, humility, and moral courage—the foundation for all effective leadership.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="program-feature-icon">
-                                <i class="bi bi-diagram-3"></i>
-                            </div>
-                            <h4>Servant Leadership</h4>
-                            <p>We teach that true leadership is about serving others and adding value to their lives and communities.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-4 mb-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="program-feature-icon">
-                                <i class="bi bi-lightbulb"></i>
-                            </div>
-                            <h4>Experiential Learning</h4>
-                            <p>We believe leadership is best learned through doing, reflecting, and applying lessons in real situations.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="program-feature-icon">
-                                <i class="bi bi-people"></i>
-                            </div>
-                            <h4>Community Focus</h4>
-                            <p>We develop leaders who are committed to addressing real community challenges and creating positive change.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-4 mb-4 mb-md-0">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="program-feature-icon">
-                                <i class="bi bi-heart"></i>
-                            </div>
-                            <h4>Heart Transformation</h4>
-                            <p>We focus on inner transformation that leads to external impact, rooted in faith and purpose.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-md-4">
-                    <div class="card h-100 border-0 shadow-sm">
-                        <div class="card-body text-center p-4">
-                            <div class="program-feature-icon">
-                                <i class="bi bi-graph-up"></i>
-                            </div>
-                            <h4>Sustainable Impact</h4>
-                            <p>We equip leaders to create lasting change that continues to grow and multiply beyond their direct involvement.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <!-- Program Impact -->
-        <div class="program-section">
-            <h2 class="text-center mb-5">Program Impact & Success Stories</h2>
-            
-            <div class="row">
-                <div class="col-lg-6">
-                    <div class="card h-100 border-0 shadow">
-                        <div class="card-body p-4">
-                            <h4 class="mb-4">Measurable Outcomes</h4>
-                            <div class="d-flex justify-content-between border-bottom pb-2 mb-3">
-                                <span>Leadership Confidence</span>
-                                <strong>90%</strong>
-                            </div>
-                            <div class="d-flex justify-content-between border-bottom pb-2 mb-3">
-                                <span>Community Project Success</span>
-                                <strong>85%</strong>
-                            </div>
-                            <div class="d-flex justify-content-between border-bottom pb-2 mb-3">
-                                <span>Continued Leadership Roles</span>
-                                <strong>75%</strong>
-                            </div>
-                            <div class="d-flex justify-content-between border-bottom pb-2 mb-3">
-                                <span>Personal Growth</span>
-                                <strong>95%</strong>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <span>Mentorship of Others</span>
-                                <strong>68%</strong>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="col-lg-6">
-                    <div class="card h-100 border-0 shadow">
-                        <div class="card-body p-4">
-                            <h4 class="mb-4">Success Story: Sarah's Journey</h4>
-                            <p>"Before the Leadership Academy, I saw myself as a follower. The program helped me discover my voice and my ability to influence positive change in my community."</p>
-                            <p>"I now lead a youth environmental initiative that has planted over 500 trees in our neighborhood. The academy didn't just teach me about leadership—it helped me become a leader who serves others."</p>
-                            <div class="mt-4">
-                                <strong>Sarah</strong><br>
-                                <em>Leadership Academy Graduate, Community Organizer</em>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      </div>
+      <hr class="border-secondary my-4">
+      <p class="small mb-0">&copy; 2026 Vijana Revival Catalysts. All rights reserved.</p>
     </div>
-</section>
+  </footer>
 
-<!-- Program Gallery -->
-<section class="program-gallery">
-    <div class="container">
-        <h2 class="text-center mb-5">Leadership Academy in Action</h2>
-        
-        <div class="row">
-            <div class="col-md-4">
-                <div class="gallery-image">
-                    <img src="images/img (12).jpg" alt="Leadership Training Session">
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="gallery-image">
-                    <img src="images/img (19).jpg" alt="Team Building Exercise">
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="gallery-image">
-                    <img src="images/img (27).jpg" alt="Community Project">
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="gallery-image">
-                    <img src="images/img (31).jpg" alt="Group Discussion">
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="gallery-image">
-                    <img src="images/img (39).jpg" alt="Graduation Ceremony">
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="gallery-image">
-                    <img src="images/nice.jpg" alt="Mentorship Session">
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Support Section -->
-<section class="py-5 bg-light">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6 mb-4 mb-lg-0">
-                <h2>Support Leadership Academy</h2>
-                <p class="lead">Your support enables us to develop the next generation of ethical, compassionate, and effective leaders for our communities.</p>
-                <p>With your donation, we can provide:</p>
-                <ul>
-                    <li>Leadership training materials and resources</li>
-                    <li>Mentorship program support</li>
-                    <li>Community project funding</li>
-                    <li>Scholarships for participants</li>
-                    <li>Program facilitation and coordination</li>
-                </ul>
-            </div>
-            <div class="col-lg-6">
-                <div class="card border-0 shadow">
-                    <div class="card-body p-5 text-center">
-                        <h3 class="mb-4">Invest in Future Leaders</h3>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span>$75</span>
-                                <span>Training materials for one participant</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-warning" role="progressbar" style="width: 60%"></div>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span>$200</span>
-                                <span>Community project sponsorship</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-warning" role="progressbar" style="width: 40%"></div>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <div class="d-flex justify-content-between mb-2">
-                                <span>$500</span>
-                                <span>Full scholarship for one leader</span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div class="progress-bar bg-warning" role="progressbar" style="width: 25%"></div>
-                            </div>
-                        </div>
-                        <a href="https://www.zeffy.com/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="btn btn-primary btn-lg w-100">Donate Now</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<footer class="bg-black text-white pt-5 pb-4">
-    <div class="container">
-        <div class="row g-5">
-            <div class="col-lg-4">
-                <h4 class="text-uppercase fw-bold mb-4">Vijana Revival Catalysts</h4>
-                <p class="text-muted">Empowering youth to become resilient, purpose-driven leaders equipped to bring lasting change to their communities.</p>
-                <div class="social-icons mt-4">
-                    <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-5"></i></a>
-                    <a href="#" class="text-white me-3"><i class="bi bi-instagram fs-5"></i></a>
-                    <a href="#" class="text-white me-3"><i class="bi bi-twitter fs-5"></i></a>
-                    <a href="#" class="text-white me-3"><i class="bi bi-linkedin fs-5"></i></a>
-                    <a href="#" class="text-white"><i class="bi bi-youtube fs-5"></i></a>
-                </div>
-            </div>
-            
-            <div class="col-lg-4">
-                <h4 class="text-uppercase fw-bold mb-4">Quick Links</h4>
-                <ul class="list-unstyled">
-                    <li class="mb-2"><a href="index.html#story" class="text-white text-decoration-none hover-text-primary">Our Story</a></li>
-                    <li class="mb-2"><a href="index.html#programs" class="text-white text-decoration-none hover-text-primary">Programs</a></li>
-                    <li class="mb-2"><a href="index.html#impact" class="text-white text-decoration-none hover-text-primary">Impact</a></li>
-                    <li class="mb-2"><a href="our-team.html" class="text-white text-decoration-none hover-text-primary">Our Team</a></li>
-                    <li class="mb-2"><a href="https://www.zeffy.com/en-US/embed/donation-form/donate-to-make-a-difference-18139?modal=true" class="text-white text-decoration-none hover-text-primary">Donate</a></li>
-                    <li class="mb-2"><a href="index.html#get-involved" class="text-white text-decoration-none hover-text-primary">Get Involved</a></li>
-                </ul>
-            </div>
-            
-            <div class="col-lg-4">
-                <h4 class="text-uppercase fw-bold mb-4">Organization Documents</h4>
-                <ul class="list-unstyled">
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">IRS Determination Letter</a></li>
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">Certificate of Good Standing</a></li>
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">Uganda Registration Certificate</a></li>
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">Form 990</a></li>
-                    <li class="mb-2"><a href="#" class="text-white text-decoration-none hover-text-primary">Annual Reports</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <hr class="my-4 bg-secondary opacity-50">
-        
-        <div class="copyright text-center text-muted pt-3">
-            <p class="small">USA 501(c)(3) non-profit IRS Tax ID / EIN: 33-2784466 | Uganda Registered NGO: 80034234551727</p>
-            <p class="small">&copy; 2026 Vijana Revival Catalysts, All Rights Reserved</p>
-        </div>
-    </div>
-</footer>
-
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // Initialize Zeffy donation forms
-    document.addEventListener('DOMContentLoaded', function() {
-        // Initialize all Zeffy forms
-        const donateButtons = document.querySelectorAll('[data-zeffy-form]');
-        donateButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                const formUrl = this.getAttribute('data-zeffy-form');
-                Zeffy.openForm({ formUrl });
-            });
-        });
-        
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    window.scrollTo({
-                        top: target.offsetTop - 62,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    });
-</script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
