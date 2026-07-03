@@ -1,0 +1,6 @@
+# Local secrets / MCP config (contains API key)
+.cursor/mcp.json
+
+# Stitch working files (reference only)
+.stitch_thumbs/
+.stitch_html/
